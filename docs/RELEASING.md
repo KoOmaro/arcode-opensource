@@ -9,7 +9,7 @@ How to publish this repository and its binaries to GitHub.
 | `README.md`, `LICENSE`, `docs/`, `scripts/`, `installer/`, `src/` | Git repository | Text source, diffs cleanly, no file exceeds 100 MB |
 | `app/` | GitHub Release asset (inside portable zip) | Contains `electron.exe` (~235 MB), `opencode-cli.exe` (~258 MB), `freebuff.exe` (~127 MB) — over GitHub's 100 MB per-file limit |
 | `release/arcode-opensource-setup.exe` | GitHub Release asset | Installer (~300 MB) |
-| `release/arcode-opensource-2027.2.28.5-v2-beta-win-x64.zip` | GitHub Release asset | Portable runtime |
+| `release/arcode-opensource-2027.2.28.6-v2-beta-win-x64.zip` | GitHub Release asset | Portable runtime |
 | `release/SHA256SUMS.txt` | Git repository **and** Release asset | Lets users verify downloads |
 
 `app/` and `release/*.zip|*.exe` are already listed in `.gitignore`.
@@ -29,14 +29,14 @@ git push -u origin main
 Using the GitHub CLI (if installed):
 
 ```powershell
-git tag -a v2027.2.28.5-v2-beta -m "Arcode Open Source 2027.2.28.5-v2-beta"
+git tag -a v2027.2.28.6-v2-beta -m "Arcode Open Source 2027.2.28.6-v2-beta"
 git push origin main --tags
 
-gh release create v2027.2.28.5-v2-beta `
+gh release create v2027.2.28.6-v2-beta `
   release\arcode-opensource-setup.exe `
-  release\arcode-opensource-2027.2.28.5-v2-beta-win-x64.zip `
+  release\arcode-opensource-2027.2.28.6-v2-beta-win-x64.zip `
   release\SHA256SUMS.txt `
-  --title "Arcode Open Source 2027.2.28.5-v2-beta" `
+  --title "Arcode Open Source 2027.2.28.6-v2-beta" `
   --notes "Gate-free open-source build. No license key, no activation, no trial."
 ```
 

@@ -149,6 +149,13 @@ session workspace, `Connected` model handshake and a streamed reply.*
 
 ## What's new
 
+### New Year 2027 pack: opening animation + 12 addons (2027.2.28.6)
+
+- **Happy New Year opening animation.** A seasonal intro plays once per window session around the turn of the year (Dec 31 - Jan 2): staggered **HAPPY NEW YEAR / 2027** title over canvas confetti and fireworks, click to skip, ~4 s auto-dismiss, no keyboard capture. Replay from `Ctrl+K` → **New Year: Replay intro animation**.
+- **12 new bundled addons** in the Addon Loader (`Alt+A`): New Year Countdown (confetti/fireworks), Arcode Wrapped (year-in-review Markdown), Resolution Tracker (daily check-ins + streaks), State Backup (export/import all `arcode:testing:*` keys), Pomodoro Focus (25/5 + chime), Prompt Chains, Text Expander (`;sig`, `;brb`, `;lgtm`, `;todo`), Clipboard History, Command Aliases, Pinned Turns, Auto Theme (light by day / dark by night), and Queue Chimes.
+- **`actions.run(id)`** joins the `window.ArcodeTesting` API for invoking any Command Center action by id.
+- Self-check coverage grows to **145 static / 199 live / 156 exe** checks; the New Year pack is driven end-to-end by `node scripts/arcode-testing-tool.mjs --live`.
+
 ### Startup splash removed, update button repaired, features in the standard app (2027.2.28.5)
 
 - **Startup splash gone.** Opening Arcode goes straight to the workspace; the first-launch wordmark draw, startup splash fallback and startup overlay are disabled, and boot reveals immediately.
@@ -276,7 +283,7 @@ Grab the latest from **[Releases](https://github.com/e2sy/arcode-opensource/rele
 | File | Size | Use it for |
 | --- | --- | --- |
 | `arcode-opensource-setup.exe` | 289 MB | Per-user installer — Start-menu entry, uninstaller, no admin |
-| `arcode-opensource-2027.2.28.5-v2-beta-win-x64.zip` | 392 MB | Portable tree — run from a folder or USB stick |
+| `arcode-opensource-2027.2.28.6-v2-beta-win-x64.zip` | 392 MB | Portable tree — run from a folder or USB stick |
 | `SHA256SUMS.txt` | 213 B | Verify the download before you run it |
 
 The current release binaries are unsigned, so SmartScreen may show a

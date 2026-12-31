@@ -37,6 +37,9 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="2027.2.28.6" date="2027-01-01" type="stable">
+      <description><p>New Year 2027 pack: Happy New Year opening animation plus 12 bundled addons (countdown, wrapped, resolutions, backup, focus, chains, expander, clipboard history, aliases, pinned turns, auto theme, chimes).</p></description>
+    </release>
     <release version="2027.2.28.5" date="2026-12-31" type="stable">
       <description>
         <p>Startup splash removed, update button repaired, testing addon pack (Command Center, Fuel Gauge, Prompt Queue, Addon Loader) included in the standard app.</p>

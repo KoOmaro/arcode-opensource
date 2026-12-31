@@ -610,3 +610,34 @@ html[data-arcode-theme="glassmorphism"] .at-palette {
 .at-snip-text b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .at-snip-text span { color: var(--at-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .at-snip-actions { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+/* New Year 2027 addon pack surfaces */
+.at-ny-time { font-size: 26px; font-weight: 800; letter-spacing: .02em; padding: 10px 0 4px; background: linear-gradient(92deg, #ffd76a, #ff6f91 52%, #9b8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.at-wr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin: 8px 0; }
+.at-wr-stat { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 9px; border: 1px solid var(--at-border-soft); background: color-mix(in srgb, var(--at-bg-2) 45%, transparent); }
+.at-wr-stat b { font-size: 18px; font-weight: 700; color: var(--at-text); }
+.at-wr-stat span { font-size: 10.5px; color: var(--at-muted); }
+.at-wr-md { margin: 6px 0 0; padding: 8px; max-height: 150px; overflow: auto; border-radius: 8px; border: 1px solid var(--at-border-soft); background: color-mix(in srgb, var(--at-bg-2) 55%, transparent); color: var(--at-muted); font: 11px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.at-rs-list, .at-ex-list, .at-ch-list, .at-cb-list, .at-bk-list, .at-al-list, .at-pin-list { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; }
+.at-rs-item, .at-ex-item, .at-ch-item, .at-cb-item, .at-bk-item, .at-al-item, .at-pin-item {
+  display: flex; align-items: center; gap: 7px; padding: 6px 8px;
+  border-radius: 9px; border: 1px solid var(--at-border-soft);
+  background: color-mix(in srgb, var(--at-bg-2) 45%, transparent); font-size: 12px;
+}
+.at-rs-item input[type="checkbox"] { accent-color: var(--at-accent); flex: 0 0 auto; }
+.at-rs-text, .at-ch-steps { flex: 1; min-width: 0; }
+.at-rs-text { height: 26px; padding: 0 7px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--at-text); font: inherit; font-size: 12px; }
+.at-rs-text:focus { border-color: var(--at-border-soft); outline: none; }
+.at-fo-time { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.at-fo-count { font-size: 11.5px; color: var(--at-muted); }
+.at-fo-dots { display: inline-flex; gap: 4px; align-items: center; }
+.at-fo-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--at-border-soft); display: inline-block; }
+.at-fo-dots i[data-on="1"] { background: #ffd76a; box-shadow: 0 0 8px rgba(255, 215, 106, .55); }
+.at-ch-steps { width: 100%; box-sizing: border-box; margin: 6px 0; padding: 6px 8px; resize: vertical; border-radius: 8px; border: 1px solid var(--at-border-soft); background: color-mix(in srgb, var(--at-bg-2) 60%, transparent); color: var(--at-text); font: inherit; font-size: 12px; }
+.at-ch-main, .at-cb-main, .at-al-main, .at-pin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.at-ch-main b, .at-cb-main b, .at-al-main b, .at-pin-main b { font-size: 12px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-ch-main span, .at-cb-main span, .at-al-main span, .at-pin-main span { font-size: 10.5px; color: var(--at-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-al-main small { opacity: .7; }
+.at-ch-actions, .at-cb-actions, .at-al-actions, .at-pin-actions, .at-snip-actions { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+.at-ex-trig { width: 88px; flex: 0 0 88px; height: 26px; padding: 0 7px; border-radius: 7px; border: 1px solid var(--at-border-soft); background: transparent; color: #ffd76a; font: 11px ui-monospace, Consolas, monospace; }
+.at-ex-txt, .at-al-select { flex: 1; min-width: 0; height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--at-border-soft); background: color-mix(in srgb, var(--at-bg-2) 60%, transparent); color: var(--at-text); font: inherit; font-size: 12px; }
+.at-bk-item { justify-content: space-between; font: 11px ui-monospace, Consolas, monospace; color: var(--at-muted); }

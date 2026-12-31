@@ -35,7 +35,12 @@ const APP_DIR = path.join(REPO, "app", "desktop-pkg");
 const ADDON_JS = "arcode-testing-features.js";
 const ADDON_CSS = "arcode-testing-features.css";
 const ADDONS_DIR = "arcode-testing-addons";
-const ADDON_FILES = ["auto-continue.js", "prompt-library.js", "usage-ledger.js", "session-exporter.js", "dom-xray.js", "selftest.js"];
+const ADDON_FILES = [
+  "auto-continue.js", "prompt-library.js", "usage-ledger.js", "session-exporter.js", "dom-xray.js", "selftest.js",
+  "newyear.js", "wrapped.js", "resolutions.js", "backup.js", "focus.js", "chains.js",
+  "expander.js", "clipbar.js", "aliases.js", "pins.js", "autotheme.js", "chimes.js"
+];
+const NEWYEAR_FILES = ["happy-new-year.js", "happy-new-year.css"];
 const BEGIN_MARK = "ARCODE TESTING ADDON (experimental; remove these lines to unload)";
 const END_MARK = "/ARCODE TESTING ADDON";
 
@@ -69,6 +74,8 @@ function checkFiles() {
   const template = path.join(SRC_RENDERER, ADDONS_DIR, "_template.js");
   const pack = {};
   for (const f of ADDON_FILES) pack[f] = path.join(SRC_RENDERER, ADDONS_DIR, f);
+  const ny = {};
+  for (const f of NEWYEAR_FILES) ny[f] = path.join(SRC_RENDERER, f);
   check("addon script exists (src)", fileExists(js), js);
   check("addon stylesheet exists (src)", fileExists(css), css);
   check("addon manifest exists (src)", fileExists(manifest), manifest);
@@ -76,7 +83,8 @@ function checkFiles() {
   check("snippets addon exists (src)", fileExists(snippets), snippets);
   check("addon template exists (src)", fileExists(template), template);
   for (const f of ADDON_FILES) check(`${f.replace(/\.js$/, "")} addon exists (src)`, fileExists(pack[f]), pack[f]);
-  return { js, css, manifest, hello, snippets, template, pack };
+  for (const f of NEWYEAR_FILES) check(`${f} (New Year intro) exists (src)`, fileExists(ny[f]), ny[f]);
+  return { js, css, manifest, hello, snippets, template, pack, ny };
 }
 function checkSyntax(files) {
   for (const [label, p] of files) {
@@ -96,7 +104,19 @@ function checkAddonSources(addonsDir) {
     ["usage-ledger", ["id: \"usage-ledger\"", "arcode:testing:usage", "getFuel", "addons.register"]],
     ["session-exporter", ["id: \"session-exporter\"", "user-message", "session-turn", "addons.register"]],
     ["dom-xray", ["id: \"dom-xray\"", "data-component", "elementFromPoint", "addons.register"]],
-    ["selftest", ["id: \"selftest\"", "ArcodeTesting", "addons.register", "dispose"]]
+    ["selftest", ["id: \"selftest\"", "ArcodeTesting", "addons.register", "dispose"]],
+    ["newyear", ["id: \"newyear\"", "ArcodeNewYear", "at-ny-fireworks", "requestAnimationFrame", "addons.register"]],
+    ["wrapped", ["id: \"wrapped\"", "arcode:testing:usage", "arcode:testing:queue", "addons.register"]],
+    ["resolutions", ["id: \"resolutions\"", "arcode:testing:resolutions", "streak", "addons.register"]],
+    ["backup", ["id: \"backup\"", "arcode:testing:", "state-backup", "addons.register"]],
+    ["focus", ["id: \"focus\"", "arcode:testing:focus", "AudioContext", "addons.register"]],
+    ["chains", ["id: \"chains\"", "arcode:testing:chains", "queue.add", "addons.register"]],
+    ["expander", ["id: \"expander\"", "arcode:testing:expander", "composer-editor", "addons.register"]],
+    ["clipbar", ["id: \"clipbar\"", "arcode:testing:clipbar", "composer.insert", "addons.register"]],
+    ["aliases", ["id: \"aliases\"", "arcode:testing:aliases", "actions.run", "addons.register"]],
+    ["pins", ["id: \"pins\"", "arcode:testing:pins", "user-message", "addons.register"]],
+    ["autotheme", ["id: \"autotheme\"", "arcode:testing:autotheme", "oc-theme-card", "addons.register"]],
+    ["chimes", ["id: \"chimes\"", "arcode:testing:chimes", "AudioContext", "addons.register"]]
   ];
   for (const [id, needles] of sigs) {
     const src = read(path.join(addonsDir, `${id}.js`)) || "";
@@ -122,6 +142,7 @@ function checkHtmlLoader(html, requireBoth) {
   check("addon loader sits after the app module script", lastScript > moduleScript, `module=${moduleScript} addon=${lastScript}`);
   check("addon block carries begin/end markers", begin >= 0 && html.indexOf(END_MARK, begin) > begin, "");
   check("addon script tag is active (not inside an HTML comment)", lastScript >= 0 && !scriptInComment, `open=${commentOpen} close=${commentClose}`);
+  check("Happy New Year intro loaded in index.html", /href="\.\/happy-new-year\.css"/.test(html) && /src="\.\/happy-new-year\.js"/.test(html) && html.includes("/HAPPY NEW YEAR 2027"), "");
   return { hasCss, hasJs, begin };
 }
 function checkManifest(manifestPath, addonsDir) {
@@ -153,14 +174,15 @@ function checkStatic(jsText) {
     ["double-load guard", "__ARCODE_TESTING_FEATURES__"],
     ["composer submit path", "composerSubmit"],
     ["addon register hook", "register: addonRegister"],
-    ["addon reload palette action", 'id: "addon.reload"']
+    ["addon reload palette action", 'id: "addon.reload"'],
+    ["actions.run API (for command aliases)", "run: function (id)"]
   ];
   for (const [label, needle] of needles) check(`feature present: ${label}`, jsText.includes(needle), needle);
   check("no hardcoded secrets in addon", !/(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{12,})/.test(jsText), "");
   check("no external network calls in addon beyond local backend/static", !/https?:\/\/(?!127\.0\.0\.1|localhost)/.test(jsText.replace(/placeholder/g, "")), "");
 }
 function checkParity() {
-  const pairs = [[ADDON_JS, ADDON_JS], [ADDON_CSS, ADDON_CSS], ["index.html", "index.html"], [path.join(ADDONS_DIR, "addons.json"), path.join(ADDONS_DIR, "addons.json")], [path.join(ADDONS_DIR, "hello-world.js"), path.join(ADDONS_DIR, "hello-world.js")], [path.join(ADDONS_DIR, "composer-snippets.js"), path.join(ADDONS_DIR, "composer-snippets.js")], [path.join(ADDONS_DIR, "_template.js"), path.join(ADDONS_DIR, "_template.js")], [path.join(ADDONS_DIR, "README.md"), path.join(ADDONS_DIR, "README.md")], ...ADDON_FILES.map((f) => [path.join(ADDONS_DIR, f), path.join(ADDONS_DIR, f)])];
+  const pairs = [[ADDON_JS, ADDON_JS], [ADDON_CSS, ADDON_CSS], ["index.html", "index.html"], [path.join(ADDONS_DIR, "addons.json"), path.join(ADDONS_DIR, "addons.json")], [path.join(ADDONS_DIR, "hello-world.js"), path.join(ADDONS_DIR, "hello-world.js")], [path.join(ADDONS_DIR, "composer-snippets.js"), path.join(ADDONS_DIR, "composer-snippets.js")], [path.join(ADDONS_DIR, "_template.js"), path.join(ADDONS_DIR, "_template.js")], [path.join(ADDONS_DIR, "README.md"), path.join(ADDONS_DIR, "README.md")], ...ADDON_FILES.map((f) => [path.join(ADDONS_DIR, f), path.join(ADDONS_DIR, f)]), ...NEWYEAR_FILES.map((f) => [f, f])];
   for (const [a, b] of pairs) {
     const pa = path.join(SRC_RENDERER, a), pb = path.join(APP_RENDERER, b);
     const ea = fileExists(pa), eb = fileExists(pb);
@@ -516,6 +538,152 @@ async function runLive() {
     check("session-exporter: preview renders markdown", !!pack && pack.sxRes.len > 0 && /Chat export/.test(pack.sxRes.head || "") && /\d+ turn/.test(pack.sxRes.count || ""), JSON.stringify(pack && pack.sxRes));
     check("dom-xray: picker highlights, copies selector, Esc stops", !!pack && pack.xrRes.shown === true && (pack.xrRes.last || "").length > 0 && pack.xrRes.off === true, JSON.stringify(pack && pack.xrRes));
 
+    // 9d. 2027 New Year pack: 12 addons + Happy New Year opening animation
+    const ny = await evalJs(`(async () => {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const at = window.ArcodeTesting;
+      const ids = ['newyear','wrapped','resolutions','backup','focus','chains','expander','clipbar','aliases','pins','autotheme','chimes'];
+      const manifest = at.state().addons.manifest || [];
+      const surfaces = ids.map(id => document.querySelectorAll('#at-addons-surfaces .at-addon-surface[data-addon="' + id + '"]').length);
+      const titles = at.actions.list().map(a => a.title || '');
+
+      // Opening animation
+      const nyApi = !!(window.ArcodeNewYear && typeof window.ArcodeNewYear.play === 'function' && typeof window.ArcodeNewYear.dismiss === 'function');
+      let intro = { api: nyApi, played: false, node: false, yearText: '', dismissed: false };
+      if (nyApi) {
+        intro.played = window.ArcodeNewYear.play({ force: true, duration: 900 });
+        intro.node = !!document.getElementById('ahn-overlay');
+        intro.yearText = (document.querySelector('#ahn-overlay .ahn-year') || {}).textContent || '';
+        window.ArcodeNewYear.dismiss();
+        await wait(540);
+        intro.dismissed = !document.getElementById('ahn-overlay');
+      }
+
+      // New Year Countdown: countdown + confetti canvas
+      let nyRes = { err: 'no api' };
+      if (at.newyear) {
+        const st = at.newyear.status();
+        const fired = at.newyear.fire(400);
+        nyRes = { fired, canvas: !!document.getElementById('at-ny-fireworks'), celebrating: st.celebrating, year: st.year, countdown: at.newyear.formatRemaining(st.remaining) };
+        at.newyear.stopFireworks();
+      }
+
+      // Arcode Wrapped: stats + markdown
+      let wrRes = { err: 'no api' };
+      if (at.wrapped) {
+        const s = at.wrapped.stats();
+        const md = at.wrapped.markdown();
+        wrRes = { samples: s.samples, hasHeader: /Arcode Wrapped/.test(md), hasQueue: /Prompts queued/.test(md) };
+      }
+
+      // Resolution Tracker: check-in + add resolution
+      let rsRes = { err: 'no api' };
+      if (at.resolutions) {
+        const before = at.resolutions.state().items.length;
+        const firstId = at.resolutions.state().items[0].id;
+        const key = at.resolutions.todayKey();
+        at.resolutions.toggle(firstId, true);
+        at.resolutions.add('probe resolution');
+        const s = at.resolutions.state();
+        rsRes = { before, today: key, checked: !!(s.items[0].days[key]), streak: at.resolutions.streak(s.items[0].days), added: s.items.some(x => x.text === 'probe resolution') };
+      }
+
+      // State Backup: snapshot + import roundtrip
+      let bkRes = { err: 'no api' };
+      if (at.backup) {
+        const snap = at.backup.snapshot();
+        const names = Object.keys(snap.keys);
+        const imp = at.backup.importText(JSON.stringify(snap), { confirm: false });
+        bkRes = { keys: names.length, hasSnippets: names.includes('arcode:testing:snippets'), imported: imp.imported || 0, ok: imp.ok };
+      }
+
+      // Pomodoro Focus: 1s block completes and switches to break
+      let foRes = { err: 'no api' };
+      if (at.focus) {
+        at.focus.reset();
+        at.focus.setRemaining(1);
+        at.focus.start();
+        await wait(1300);
+        const s = at.focus.state();
+        foRes = { phase: s.phase, sessions: s.sessions, remaining: s.remaining };
+        at.focus.reset();
+      }
+
+      // Prompt Chains: save + queue steps
+      let chRes = { err: 'no api' };
+      if (at.chains) {
+        const before = at.queue.list().length;
+        const saved = at.chains.add('probe chain', 'probe step one' + '\\n' + 'probe step two');
+        const n = await at.chains.queueChain(saved.id);
+        const items = at.queue.list();
+        chRes = { saved: saved.ok, added: n, queueGrew: items.length - before, hasStep: items.some(q => q.text === 'probe step one'), palette: at.actions.list().some(a => /Chain: Queue probe chain/.test(a.title || '')) };
+      }
+
+      // Text Expander: pure expansion
+      let exRes = { err: 'no api' };
+      if (at.expander) {
+        const r = at.expander.expandText('ping ;sig ');
+        exRes = { changed: r.changed, text: r.text, enabled: at.expander.enabled(), count: at.expander.list().length };
+      }
+
+      // Clipboard History: capture
+      let cbRes = { err: 'no api' };
+      if (at.clipbar) {
+        at.clipbar.clear();
+        at.clipbar.add('clip probe text');
+        cbRes = { count: at.clipbar.list().length, first: (at.clipbar.list()[0] || {}).text, stored: JSON.parse(localStorage.getItem('arcode:testing:clipbar') || '[]').length };
+      }
+
+      // Command Aliases: save + run
+      let alRes = { err: 'no api' };
+      if (at.aliases) {
+        const saved = at.aliases.save('probealias', 'hello-world.toast');
+        const ran = at.aliases.run(saved.id);
+        alRes = { saved: saved.ok, ran: !!ran, palette: at.actions.list().some(a => a.title === 'Alias: probealias') };
+      }
+
+      // Pinned Turns: pin the last visible turn when present, otherwise degrade gracefully
+      let pnRes = { err: 'no api' };
+      if (at.pins) {
+        const t = at.pins.turns();
+        const before = at.pins.list().length;
+        const p = at.pins.pinLast();
+        pnRes = { turns: t, pinned: !!p && at.pins.list().length === before + 1, jump: p ? at.pins.jump(p.id) : true, graceful: p === null, palette: titles.some(x => /Pins: Pin last visible turn/.test(x)) };
+      }
+
+      // Auto Theme: day/night mapping
+      let atRes = { err: 'no api' };
+      if (at.autotheme) {
+        const st = at.autotheme.state();
+        atRes = { enabled: st.enabled, day: at.autotheme.desired(new Date(2026, 0, 1, 12, 0)), night: at.autotheme.desired(new Date(2026, 0, 1, 22, 0)), lightOpts: at.autotheme.themes().light.length, darkOpts: at.autotheme.themes().dark.length };
+      }
+
+      // Queue Chimes: play test chime
+      let cmRes = { err: 'no api' };
+      if (at.chimes) {
+        const before = at.chimes.getCount();
+        at.chimes.play('test');
+        cmRes = { before, after: at.chimes.getCount(), dom: (document.querySelector('#at-addons-surfaces [data-at-cm-count]') || {}).textContent || '' };
+      }
+
+      return { ids, manifest, surfaces, titles: titles.length, intro, nyRes, wrRes, rsRes, bkRes, foRes, chRes, exRes, cbRes, alRes, pnRes, atRes, cmRes };
+    })()`);
+    check("New Year pack: all 12 addons listed in the manifest", !!ny && ny.ids.every((id) => ny.manifest.includes(id)), JSON.stringify(ny && ny.manifest));
+    check("New Year pack: every addon renders a surface", !!ny && Array.isArray(ny.surfaces) && ny.surfaces.every((n) => n >= 1), JSON.stringify(ny && ny.surfaces));
+    check("Happy New Year intro plays and dismisses cleanly", !!ny && ny.intro.played === true && ny.intro.node === true && /2027/.test(ny.intro.yearText || "") && ny.intro.dismissed === true, JSON.stringify(ny && ny.intro));
+    check("newyear: countdown + confetti canvas fire", !!ny && ny.nyRes.fired === true && ny.nyRes.canvas === true && ny.nyRes.countdown.length > 0, JSON.stringify(ny && ny.nyRes));
+    check("wrapped: Markdown year-in-review renders stats", !!ny && ny.wrRes.hasHeader === true && ny.wrRes.hasQueue === true, JSON.stringify(ny && ny.wrRes));
+    check("resolutions: check-in, streak and add work", !!ny && ny.rsRes.before === 3 && ny.rsRes.checked === true && ny.rsRes.streak >= 1 && ny.rsRes.added === true, JSON.stringify(ny && ny.rsRes));
+    check("backup: snapshot + import round trip", !!ny && ny.bkRes.ok === true && ny.bkRes.keys >= 4 && ny.bkRes.hasSnippets === true && ny.bkRes.imported === ny.bkRes.keys, JSON.stringify(ny && ny.bkRes));
+    check("focus: 25/5 timer completes a session and flips to break", !!ny && ny.foRes.phase === "break" && ny.foRes.sessions >= 1, JSON.stringify(ny && ny.foRes));
+    check("chains: save chain, queue all steps, palette entry", !!ny && ny.chRes.saved === true && ny.chRes.added === 2 && ny.chRes.queueGrew === 2 && ny.chRes.hasStep === true && ny.chRes.palette === true, JSON.stringify(ny && ny.chRes));
+    check("expander: ;sig expands in composer text", !!ny && ny.exRes.changed === true && /sent from Arcode/.test(ny.exRes.text || "") && ny.exRes.count >= 4, JSON.stringify(ny && ny.exRes));
+    check("clipbar: captures text into storage and surface", !!ny && ny.cbRes.count === 1 && ny.cbRes.first === "clip probe text" && ny.cbRes.stored === 1, JSON.stringify(ny && ny.cbRes));
+    check("aliases: save + run + palette command", !!ny && ny.alRes.saved === true && ny.alRes.ran === true && ny.alRes.palette === true, JSON.stringify(ny && ny.alRes));
+    check("pins: pin + jump (or graceful when no turns) + palette command", !!ny && ny.pnRes.palette === true && (ny.pnRes.turns > 0 ? (ny.pnRes.pinned === true && ny.pnRes.jump === true) : ny.pnRes.graceful === true), JSON.stringify(ny && ny.pnRes));
+    check("autotheme: day/night clock mapping + theme choices", !!ny && ny.atRes.enabled === true && ny.atRes.day === "paper" && ny.atRes.night === "midnight" && ny.atRes.lightOpts >= 4 && ny.atRes.darkOpts >= 8, JSON.stringify(ny && ny.atRes));
+    check("chimes: test chime increments counter + surface", !!ny && ny.cmRes.after === ny.cmRes.before + 1 && /chime/.test(ny.cmRes.dom || ""), JSON.stringify(ny && ny.cmRes));
+
     // 10. addon palette command appears in Command Center
     const addonCmd = await evalJs(`(async () => {
       window.ArcodeTesting.openPalette();
@@ -718,7 +886,8 @@ async function runExe() {
     ["hello-world addon", files.hello],
     ["snippets addon", files.snippets],
     ["addon template", files.template],
-    ...ADDON_FILES.map((f) => [`${f.replace(/\.js$/, "")} addon`, files.pack[f]])
+    ...ADDON_FILES.map((f) => [`${f.replace(/\.js$/, "")} addon`, files.pack[f]]),
+    ["happy-new-year intro", files.ny["happy-new-year.js"]]
   ]);
   checkCssBrace(cssText);
   checkStatic(jsText);

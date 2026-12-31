@@ -68,7 +68,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1 -SkipInsta
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\package-release.ps1
 ```
 
-Output: `release\arcode-opensource-2027.2.28.5-v2-beta-win-x64.zip` and
+Output: `release\arcode-opensource-2027.2.28.6-v2-beta-win-x64.zip` and
 `release\SHA256SUMS.txt`.
 
 ### 5. Build the installer manually
@@ -106,7 +106,7 @@ what should not be re-signed: [CODE-SIGNING.md](CODE-SIGNING.md).
 ```
 release/
 ├─ arcode-opensource-setup.exe
-├─ arcode-opensource-2027.2.28.5-v2-beta-win-x64.zip
+├─ arcode-opensource-2027.2.28.6-v2-beta-win-x64.zip
 └─ SHA256SUMS.txt
 ```
 
@@ -125,7 +125,7 @@ release/
 `app/` is excluded from git. To reconstruct a full local tree from a clone you
 need the portable release archive:
 
-1. Download `release/arcode-opensource-2027.2.28.5-v2-beta-win-x64.zip` from GitHub
+1. Download `release/arcode-opensource-2027.2.28.6-v2-beta-win-x64.zip` from GitHub
    Releases.
 2. Extract it into `app/`.
 3. Run `scripts\build.ps1` to re-stage `src\desktop` and verify.

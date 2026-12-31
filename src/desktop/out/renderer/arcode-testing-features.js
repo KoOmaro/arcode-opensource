@@ -1449,6 +1449,13 @@
     actions: {
       list: function () {
         return getActions().map(function (a) { return { id: a.id, title: a.title, group: a.group }; });
+      },
+      run: function (id) {
+        var list = getActions();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id && typeof list[i].run === "function") { list[i].run(); return true; }
+        }
+        return false;
       }
     },
     settings: {

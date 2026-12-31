@@ -1,7 +1,7 @@
 {
   "name": "Arcode Testing Addons",
-  "version": "1.0.0",
-  "description": "Manifest for the experimental Arcode testing addon loader (arcode-testing-features.js).",
+  "version": "1.1.0",
+  "description": "Manifest for the experimental Arcode testing addon loader (arcode-testing-features.js) — includes the 2027 New Year pack.",
   "addons": [
     {
       "id": "hello-world",
@@ -71,6 +71,114 @@
       "name": "Self-Test",
       "description": "One-click smoke checks for the testing addon stack (API, composer, toolbar, panels, manifest, addon load state, fuel snapshot, storage, bridge, clipboard, theme).",
       "entry": "selftest.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "newyear",
+      "name": "New Year Countdown",
+      "description": "New Year 2027 pack: live countdown to Jan 1, full-screen confetti/fireworks burst, and a replay button for the Happy New Year opening animation.",
+      "entry": "newyear.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "wrapped",
+      "name": "Arcode Wrapped",
+      "description": "Year-in-review card built from local usage, queue, snippets, prompt library, addon and resolution state; exports the card as Markdown.",
+      "entry": "wrapped.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "resolutions",
+      "name": "Resolution Tracker",
+      "description": "Three editable New Year resolutions with daily check-ins, streak counters and a Day N of 2027 header. Persists across reloads.",
+      "entry": "resolutions.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "backup",
+      "name": "State Backup",
+      "description": "Export all arcode:testing:* keys to a JSON file and import them back with a confirm, so queue, snippets, prompts and ledger survive a reinstall.",
+      "entry": "backup.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "focus",
+      "name": "Pomodoro Focus",
+      "description": "25/5 Pomodoro timer with a WebAudio chime on phase end and a per-day session counter.",
+      "entry": "focus.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "chains",
+      "name": "Prompt Chains",
+      "description": "Named multi-step prompt chains; one palette entry per chain pushes every step into the Prompt Queue, or runs them in order.",
+      "entry": "chains.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "expander",
+      "name": "Text Expander",
+      "description": "Type shortcuts like ;sig, ;brb, ;lgtm and ;todo followed by a space in the composer to expand them in place.",
+      "entry": "expander.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "clipbar",
+      "name": "Clipboard History",
+      "description": "Ring buffer of copied text captured from copy events and writeText, with palette search and one-click insert into the composer.",
+      "entry": "clipbar.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "aliases",
+      "name": "Command Aliases",
+      "description": "Map a short keyword to any existing Command Center action; each alias becomes its own palette command.",
+      "entry": "aliases.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "pins",
+      "name": "Pinned Turns",
+      "description": "Pin visible chat turns and jump back to them from the Addon Loader or Command Center with a scroll and highlight flash.",
+      "entry": "pins.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "autotheme",
+      "name": "Auto Theme",
+      "description": "Switch the appearance by clock — light theme 07:00-19:00, dark theme at night — with configurable day/night choices.",
+      "entry": "autotheme.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "chimes",
+      "name": "Queue Chimes",
+      "description": "Soft WebAudio three-note chime when a Prompt Queue item completes and a low tone on failure, with an in-app counter.",
+      "entry": "chimes.js",
       "version": "1.0.0",
       "author": "exchange",
       "enabledByDefault": true

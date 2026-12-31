@@ -75,6 +75,29 @@ confirm they match.
 | **DOM X-Ray** (`dom-xray.js`) | Picker mode: hover highlights the element and shows its `data-component`/`data-slot` selector; click copies the selector. Esc stops. App clicks are swallowed while picking. |
 | **Self-Test** (`selftest.js`) | One-click smoke checks of the testing stack in the loaded profile: API, composer, toolbar/panels, manifest, addon load state, fuel snapshot, queue store, localStorage, Electron bridge, clipboard, theme, surfaces, addon errors. `window.ArcodeTesting.selftest.run()`. |
 
+#### New Year 2027 pack (12 addons + opening animation)
+
+| Addon | What it gives you |
+|---|---|
+| **New Year Countdown** (`newyear.js`) | Live `Xd HH:MM:SS` countdown to Jan 1 (celebration state on the day), one-click confetti/fireworks canvas, replay of the intro. `ArcodeTesting.newyear`. |
+| **Arcode Wrapped** (`wrapped.js`) | Year-in-review card from local usage samples, queue, snippets, prompt library, addon toggles and resolutions; copy/download Markdown. `ArcodeTesting.wrapped`. |
+| **Resolution Tracker** (`resolutions.js`) | Editable resolutions, daily check-in, per-resolution streak, "Day N of 2027" header. `ArcodeTesting.resolutions`. |
+| **State Backup** (`backup.js`) | Export every `arcode:testing:*` key to one JSON file and import it back (confirm dialog). `ArcodeTesting.backup`. |
+| **Pomodoro Focus** (`focus.js`) | 25/5 timer, phase-end WebAudio chime, sessions-today counter. `ArcodeTesting.focus`. |
+| **Prompt Chains** (`chains.js`) | Named multi-step chains; Queue pushes every step into the Prompt Queue, Run executes them. `ArcodeTesting.chains`. |
+| **Text Expander** (`expander.js`) | `;sig`, `;brb`, `;lgtm`, `;todo` (editable) expand on trailing space in the composer. `ArcodeTesting.expander`. |
+| **Clipboard History** (`clipbar.js`) | Ring buffer of copied text (copy events + `navigator.clipboard.writeText` hook), insert/copy/delete. `ArcodeTesting.clipbar`. |
+| **Command Aliases** (`aliases.js`) | Map a keyword to any Command Center action id; each alias becomes an `Alias: <keyword>` command. `ArcodeTesting.aliases`. |
+| **Pinned Turns** (`pins.js`) | Pin visible chat turns; palette/surface jump scrolls to and flashes the turn. `ArcodeTesting.pins`. |
+| **Auto Theme** (`autotheme.js`) | Light theme 07:00-19:00, dark theme at night, via the Appearance theme cards; configurable day/night themes. `ArcodeTesting.autotheme`. |
+| **Queue Chimes** (`chimes.js`) | Three-note chime when a queued prompt completes, low tone on failure, played counter. `ArcodeTesting.chimes`. |
+
+The seasonal intro (`happy-new-year.js` / `.css`, loaded directly by
+`index.html`) plays once per window session during Dec 31 - Jan 2: a staggered
+**HAPPY NEW YEAR / 2027** title over canvas confetti and fireworks. Click to
+skip; it never binds keyboard keys. Replay with
+`window.ArcodeNewYear.play({ force: true })`.
+
 To add your own feature: copy `arcode-testing-addons/_template.js` to a new
 file, set a unique `id`, append an entry to `addons.json` with the same `id`,
 mirror both files to `app/desktop-pkg/out/renderer/arcode-testing-addons/`, and
@@ -90,7 +113,7 @@ panels close via their ✕, by opening another panel, or `window.ArcodeTesting.c
 - `refreshFuel()`, `getFuel()`, `copyDiagnostics()`, `toast(msg)`
 - `queue.{list, add, remove, move, clearDone, runNext, runAll, runItem}`
 - `addons.{state, list, load, reload, setEnabled, register}`
-- `actions.list()`
+- `actions.list()`, `actions.run(id)` (invoke any Command Center action by id — used by Command Aliases)
 - `settings.{get, set}`
 - `composer.{text, fill, insert, clear, submit}`
 - `state()`, `version`

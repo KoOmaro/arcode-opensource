@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Arcode Open Source in your work, please cite it as below."
 type: software
 title: "Arcode: open-source desktop coding workspace"
-version: "2027.2.28.5-v2-beta"
+version: "2027.2.28.6-v2-beta"
 date-released: 2026-12-31
 license: MIT
 authors:

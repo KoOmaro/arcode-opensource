@@ -5,6 +5,38 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+## [2027.2.28.6-v2-beta] - 2027-01-01
+
+### Added - New Year 2027 addon pack + opening animation
+
+- **Happy New Year opening animation.** A seasonal intro plays once per window
+  session during Dec 31 - Jan 2: staggered HAPPY NEW YEAR / 2027 title over a
+  canvas confetti + fireworks field, click-to-skip, ~4 s auto-dismiss, no
+  keyboard bindings so `Ctrl+K` / `Enter` / `Esc` keep working. Replay from the
+  Command Center (`New Year: Replay intro animation`) or
+  `window.ArcodeNewYear.play({ force: true })`. Files:
+  `happy-new-year.js` / `happy-new-year.css`.
+- **12 new bundled addons** in the Addon Loader (all enabled by default, all
+  covered by the self-check tool):
+  - **New Year Countdown** - live countdown to Jan 1, confetti/fireworks burst.
+  - **Arcode Wrapped** - year-in-review card from local testing state, Markdown export.
+  - **Resolution Tracker** - editable resolutions, daily check-in, streaks, Day N header.
+  - **State Backup** - one-file JSON export/import of every `arcode:testing:*` key.
+  - **Pomodoro Focus** - 25/5 timer with chime and daily session count.
+  - **Prompt Chains** - named multi-step chains queued or run in order.
+  - **Text Expander** - `;sig`, `;brb`, `;lgtm`, `;todo` shortcuts in the composer.
+  - **Clipboard History** - copy ring buffer with insert/copy/delete.
+  - **Command Aliases** - keyword -> any Command Center action id.
+  - **Pinned Turns** - pin chat turns and jump/flash them from palette or surface.
+  - **Auto Theme** - light by day (07:00-19:00), dark by night via Appearance cards.
+  - **Queue Chimes** - completion/failure WebAudio tones with a played counter.
+- **`actions.run(id)` API** on `window.ArcodeTesting` so addons (Command
+  Aliases) can invoke any Command Center action by id.
+- Self-check tool grows to **145 static / 199 live / 156 exe** checks, including
+  a full New Year pack drive (intro lifecycle, confetti canvas, wrapped
+  Markdown, resolution check-in, backup round trip, focus phase flip, chain
+  queueing, expander, clipbar, aliases, pins, auto-theme mapping, chimes).
+
 ## [2027.2.28.5-v2-beta] - 2026-12-31
 
 ### Fixed — Startup splash removed, update button repaired

@@ -121,9 +121,9 @@ bash scripts/package-release-linux.sh --deb --appimage
 Output in `release/`:
 
 ```
-arcode-opensource-2027.2.28.5-v2-beta-linux-x64.tar.gz
-arcode-opensource-2027.2.28.5-v2-beta-linux-x64.deb        (with --deb)
-arcode-opensource-2027.2.28.5-v2-beta-linux-x64.AppImage   (with --appimage)
+arcode-opensource-2027.2.28.6-v2-beta-linux-x64.tar.gz
+arcode-opensource-2027.2.28.6-v2-beta-linux-x64.deb        (with --deb)
+arcode-opensource-2027.2.28.6-v2-beta-linux-x64.AppImage   (with --appimage)
 SHA256SUMS.txt                                              (merged)
 ```
 

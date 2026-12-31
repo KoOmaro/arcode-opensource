@@ -1,5 +1,5 @@
 #define MyAppName "Arcode"
-#define MyAppVersion "2027.2.28.5"
+#define MyAppVersion "2027.2.28.6"
 #define MyAppPublisher "Arcode Open Source"
 #define MyAppExeName "arcode.exe"
 

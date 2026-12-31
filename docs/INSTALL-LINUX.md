@@ -6,14 +6,14 @@ tree you built yourself.
 ## From the tarball
 
 ```bash
-tar -xzf arcode-opensource-2027.2.28.5-v2-beta-linux-x64.tar.gz -C ~/.local/lib/arcode --strip-components=0
+tar -xzf arcode-opensource-2027.2.28.6-v2-beta-linux-x64.tar.gz -C ~/.local/lib/arcode --strip-components=0
 ~/.local/lib/arcode/arcode
 ```
 
 Or let the installer place it:
 
 ```bash
-tar -xzf arcode-opensource-2027.2.28.5-v2-beta-linux-x64.tar.gz -C /tmp
+tar -xzf arcode-opensource-2027.2.28.6-v2-beta-linux-x64.tar.gz -C /tmp
 bash /tmp/installer/linux/install.sh --from /tmp
 ```
 
@@ -23,7 +23,7 @@ and symlink:
 
 ```bash
 mkdir -p ~/.local/lib ~/.local/bin
-tar -xzf arcode-opensource-2027.2.28.5-v2-beta-linux-x64.tar.gz -C ~/.local/lib/arcode
+tar -xzf arcode-opensource-2027.2.28.6-v2-beta-linux-x64.tar.gz -C ~/.local/lib/arcode
 ln -sfn ../lib/arcode/arcode ~/.local/bin/arcode
 ```
 
@@ -49,9 +49,9 @@ See [BUILDING-LINUX.md](BUILDING-LINUX.md) for prerequisites and flags.
 ## Package installs
 
 ```bash
-sudo apt install ./arcode-opensource-2027.2.28.5-v2-beta-linux-x64.deb
-chmod +x arcode-opensource-2027.2.28.5-v2-beta-linux-x64.AppImage
-./arcode-opensource-2027.2.28.5-v2-beta-linux-x64.AppImage
+sudo apt install ./arcode-opensource-2027.2.28.6-v2-beta-linux-x64.deb
+chmod +x arcode-opensource-2027.2.28.6-v2-beta-linux-x64.AppImage
+./arcode-opensource-2027.2.28.6-v2-beta-linux-x64.AppImage
 ```
 
 The `.deb` installs to `/opt/arcode` with `/usr/bin/arcode` as the entry point.
