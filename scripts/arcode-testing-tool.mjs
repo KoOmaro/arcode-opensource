@@ -44,7 +44,8 @@ const ADDON_FILES = [
   "crtmode.js", "focusspotlight.js", "cursorfx.js", "chatoutline.js", "codeenhancer.js", "streammeter.js",
   "zenchat.js", "widechat.js", "turnstats.js", "quickdock.js", "radialmenu.js", "cheatsheet.js",
   "idlescreen.js", "soundscape.js", "bootsplash.js", "sessionboard.js", "agentconstellation.js", "promptpalette.js",
-  "windowtitle.js", "addondock.js", "readingruler.js", "focuspeek.js", "opsdeck.js", "chatfind.js"
+  "windowtitle.js", "addondock.js", "readingruler.js", "focuspeek.js", "opsdeck.js", "chatfind.js",
+  "voicetype.js"
 ];
 const NEWYEAR_FILES = ["happy-new-year.js", "happy-new-year.css"];
 const BEGIN_MARK = "ARCODE TESTING ADDON (experimental; remove these lines to unload)";
@@ -158,7 +159,8 @@ function checkAddonSources(addonsDir) {
     ["readingruler", ["id: \"readingruler\"", "arcode:testing:readingruler", "pointermove", "addons.register"]],
     ["focuspeek", ["id: \"focuspeek\"", "arcode:testing:focuspeek", "Backquote", "addons.register"]],
     ["opsdeck", ["id: \"opsdeck\"", "arcode:testing:opsdeck", "composer.fill", "addons.register"]],
-    ["chatfind", ["id: \"chatfind\"", "arcode:testing:chatfind", "TreeWalker", "addons.register"]]
+    ["chatfind", ["id: \"chatfind\"", "arcode:testing:chatfind", "TreeWalker", "addons.register"]],
+    ["voicetype", ["id: \"voicetype\"", "arcode:testing:voicetype", "voiceStart", "onVoiceEvent", "composer.insert", "addons.register"]]
   ];
   for (const [id, needles] of sigs) {
     const src = read(path.join(addonsDir, `${id}.js`)) || "";

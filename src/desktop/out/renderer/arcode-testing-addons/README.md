@@ -28,6 +28,7 @@ Nothing here touches the app bundle.
 | `pins.js` | **New Year pack.** Pin visible chat turns and jump/flash them from the surface or palette. Key `arcode:testing:pins`. Exposes `ArcodeTesting.pins`. |
 | `autotheme.js` | **New Year pack.** Clock-based appearance switching (light 07:00-19:00, dark at night) via the Appearance theme cards. Key `arcode:testing:autotheme`. Exposes `ArcodeTesting.autotheme`. |
 | `chimes.js` | **New Year pack.** WebAudio chime on queue item done/failed with a played counter. Key `arcode:testing:chimes`. Exposes `ArcodeTesting.chimes`. |
+| `voicetype.js` | Voice Type: speak and the words land in the composer (Windows System.Speech via the desktop bridge `arcode:voice-*`). Draggable mic orb, click / Alt+V to start-stop, interim text bubble, language picker, palette commands. Keys `arcode:testing:voicetype[.lang|.pos]`. Exposes `ArcodeTesting.voicetype`. |
 | `_template.js` | Copy-ready starter addon with a working surface + palette command. Not listed in `addons.json`, so the loader ignores it until you add an entry. |
 
 ### Happy New Year opening animation

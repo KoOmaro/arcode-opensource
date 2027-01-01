@@ -1,6 +1,6 @@
 {
   "name": "Arcode Testing Addons",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Manifest for the experimental Arcode testing addon loader (arcode-testing-features.js) — 2027 New Year pack, Rune UI pack and Agent Theater wave.",
   "addons": [
     {
@@ -494,6 +494,15 @@
       "name": "Ops Deck",
       "description": "Landing card grid on an empty chat: Palette, Fuel, Queue, Addons, Agent Theater, starter prompt.",
       "entry": "opsdeck.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "voicetype",
+      "name": "Voice Type",
+      "description": "Speak and the words land in the composer: Windows System.Speech dictation via a draggable mic orb (click or Alt+V to toggle), interim bubble, language picker, palette commands.",
+      "entry": "voicetype.js",
       "version": "1.0.0",
       "author": "exchange",
       "enabledByDefault": true
