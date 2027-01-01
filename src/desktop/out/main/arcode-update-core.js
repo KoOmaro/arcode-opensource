@@ -74,13 +74,11 @@ export function pickReleaseAsset(assets, { platform = process.platform, arch = p
   }
 
   if (platform === 'linux') {
-    const want = arch === 'arm64' ? /(?:linux|linux-arm64|arm64)-?[^/]*\.tar\.gz$/i : /(?:linux|linux-x64|x64)-?[^/]*\.tar\.gz$/i
-    return (
-      candidates.find((a) => /-linux-.*\.tar\.gz$/i.test(a.name) && (arch === 'arm64' ? /arm64|aarch64/i.test(a.name) : /x64|amd64/i.test(a.name))) ||
-      candidates.find((a) => /-linux-.*\.tar\.gz$/i.test(a.name) && want.test(a.name)) ||
-      candidates.find((a) => /linux.*\.tar\.gz$/i.test(a.name)) ||
-      null
-    )
+    // The release packager names archives ...-linux-<arch>.tar.gz. A missing
+    // build must not fall back to another CPU architecture or an unlabeled one.
+    const want = arch === 'arm64' ? /-linux-(?:arm64|aarch64)\.tar\.gz$/i
+      : arch === 'x64' ? /-linux-(?:x64|amd64)\.tar\.gz$/i : null
+    return want ? candidates.find((a) => want.test(a.name)) || null : null
   }
 
   return null
@@ -114,3 +112,4 @@ export function assetFileName(url, fallback) {
     return typeof fallback === 'string' && fallback ? fallback.split(/[\\/]/).pop() : null
   }
 }
+
