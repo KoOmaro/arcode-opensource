@@ -37,6 +37,13 @@ application's own version scheme (see `app/VERSION`).
   Markdown, resolution check-in, backup round trip, focus phase flip, chain
   queueing, expander, clipbar, aliases, pins, auto-theme mapping, chimes).
 
+### Published
+
+- GitHub release
+  [`v2027.2.28.6-v2-beta`](https://github.com/e2sy/arcode-opensource/releases/tag/v2027.2.28.6-v2-beta)
+  published 2027-01-01 (07:46 IST): `arcode-opensource-setup.exe`, the Windows
+  x64 portable zip, the Linux x64 `tar.gz` and `.deb`, and `SHA256SUMS.txt`.
+
 ## [2027.2.28.5-v2-beta] - 2026-12-31
 
 ### Fixed — Startup splash removed, update button repaired
