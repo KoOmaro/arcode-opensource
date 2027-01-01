@@ -38,7 +38,13 @@ const ADDONS_DIR = "arcode-testing-addons";
 const ADDON_FILES = [
   "auto-continue.js", "prompt-library.js", "usage-ledger.js", "session-exporter.js", "dom-xray.js", "selftest.js",
   "newyear.js", "wrapped.js", "resolutions.js", "backup.js", "focus.js", "chains.js",
-  "expander.js", "clipbar.js", "aliases.js", "pins.js", "autotheme.js", "chimes.js"
+  "expander.js", "clipbar.js", "aliases.js", "pins.js", "autotheme.js", "chimes.js",
+  "runeskin.js", "runeframes.js", "runerarity.js", "runekeycaps.js", "runemotion.js", "runerunes.js",
+  "runehud.js", "runeembers.js", "runecursor.js", "agenttheater.js", "themestudio.js", "wallpaper.js",
+  "crtmode.js", "focusspotlight.js", "cursorfx.js", "chatoutline.js", "codeenhancer.js", "streammeter.js",
+  "zenchat.js", "widechat.js", "turnstats.js", "quickdock.js", "radialmenu.js", "cheatsheet.js",
+  "idlescreen.js", "soundscape.js", "bootsplash.js", "sessionboard.js", "agentconstellation.js", "promptpalette.js",
+  "windowtitle.js", "addondock.js", "readingruler.js", "focuspeek.js", "opsdeck.js", "chatfind.js"
 ];
 const NEWYEAR_FILES = ["happy-new-year.js", "happy-new-year.css"];
 const BEGIN_MARK = "ARCODE TESTING ADDON (experimental; remove these lines to unload)";
@@ -116,7 +122,43 @@ function checkAddonSources(addonsDir) {
     ["aliases", ["id: \"aliases\"", "arcode:testing:aliases", "actions.run", "addons.register"]],
     ["pins", ["id: \"pins\"", "arcode:testing:pins", "user-message", "addons.register"]],
     ["autotheme", ["id: \"autotheme\"", "arcode:testing:autotheme", "oc-theme-card", "addons.register"]],
-    ["chimes", ["id: \"chimes\"", "arcode:testing:chimes", "AudioContext", "addons.register"]]
+    ["chimes", ["id: \"chimes\"", "arcode:testing:chimes", "AudioContext", "addons.register"]],
+    ["runeskin", ["id: \"runeskin\"", "arcode:testing:runeskin", "--kit-bg-base", "addons.register"]],
+    ["runeframes", ["id: \"runeframes\"", "arcode:testing:runeframes", "data-at-runeframes", "addons.register"]],
+    ["runerarity", ["id: \"runerarity\"", "arcode:testing:runerarity", "data-at-rarity", "addons.register"]],
+    ["runekeycaps", ["id: \"runekeycaps\"", "arcode:testing:runekeycaps", "data-at-runekeycaps", "addons.register"]],
+    ["runemotion", ["id: \"runemotion\"", "arcode:testing:runemotion", "prefers-reduced-motion", "addons.register"]],
+    ["runerunes", ["id: \"runerunes\"", "arcode:testing:runerunes", "aria-hidden", "addons.register"]],
+    ["runehud", ["id: \"runehud\"", "arcode:testing:runehud", "getFuel", "addons.register"]],
+    ["runeembers", ["id: \"runeembers\"", "arcode:testing:runeembers", "requestAnimationFrame", "addons.register"]],
+    ["runecursor", ["id: \"runecursor\"", "arcode:testing:runecursor", "data:image/svg", "addons.register"]],
+    ["agenttheater", ["id: \"agenttheater\"", "arcode:testing:agenttheater", "session-turn", "addons.register"]],
+    ["themestudio", ["id: \"themestudio\"", "arcode:testing:themestudio", "at-ts-user", "addons.register"]],
+    ["wallpaper", ["id: \"wallpaper\"", "arcode:testing:wallpaper", "requestAnimationFrame", "addons.register"]],
+    ["crtmode", ["id: \"crtmode\"", "arcode:testing:crtmode", "data-at-crtmode", "addons.register"]],
+    ["focusspotlight", ["id: \"focusspotlight\"", "arcode:testing:focusspotlight", "focusin", "addons.register"]],
+    ["cursorfx", ["id: \"cursorfx\"", "arcode:testing:cursorfx", "pointerdown", "addons.register"]],
+    ["chatoutline", ["id: \"chatoutline\"", "arcode:testing:chatoutline", "user-message", "addons.register"]],
+    ["codeenhancer", ["id: \"codeenhancer\"", "arcode:testing:codeenhancer", "language-", "addons.register"]],
+    ["streammeter", ["id: \"streammeter\"", "arcode:testing:streammeter", "session-turn", "addons.register"]],
+    ["zenchat", ["id: \"zenchat\"", "arcode:testing:zenchat", "focusin", "addons.register"]],
+    ["widechat", ["id: \"widechat\"", "arcode:testing:widechat", "data-at-widechat", "addons.register"]],
+    ["turnstats", ["id: \"turnstats\"", "arcode:testing:turnstats", "user-message", "addons.register"]],
+    ["quickdock", ["id: \"quickdock\"", "arcode:testing:quickdock", "togglePalette", "addons.register"]],
+    ["radialmenu", ["id: \"radialmenu\"", "arcode:testing:radialmenu", "pointermove", "addons.register"]],
+    ["cheatsheet", ["id: \"cheatsheet\"", "arcode:testing:cheatsheet", "data-cs-close", "addons.register"]],
+    ["idlescreen", ["id: \"idlescreen\"", "arcode:testing:idlescreen", "pointermove", "addons.register"]],
+    ["soundscape", ["id: \"soundscape\"", "arcode:testing:soundscape", "AudioContext", "addons.register"]],
+    ["bootsplash", ["id: \"bootsplash\"", "arcode:testing:bootsplash", "bs-fill", "addons.register"]],
+    ["sessionboard", ["id: \"sessionboard\"", "arcode:testing:sessionboard", "queue.list", "addons.register"]],
+    ["agentconstellation", ["id: \"agentconstellation\"", "arcode:testing:agentconstellation", "session-turn", "addons.register"]],
+    ["promptpalette", ["id: \"promptpalette\"", "arcode:testing:promptpalette", "composer.fill", "addons.register"]],
+    ["windowtitle", ["id: \"windowtitle\"", "arcode:testing:windowtitle", "document.title", "addons.register"]],
+    ["addondock", ["id: \"addondock\"", "arcode:testing:addondock", "toggleQueue", "addons.register"]],
+    ["readingruler", ["id: \"readingruler\"", "arcode:testing:readingruler", "pointermove", "addons.register"]],
+    ["focuspeek", ["id: \"focuspeek\"", "arcode:testing:focuspeek", "Backquote", "addons.register"]],
+    ["opsdeck", ["id: \"opsdeck\"", "arcode:testing:opsdeck", "composer.fill", "addons.register"]],
+    ["chatfind", ["id: \"chatfind\"", "arcode:testing:chatfind", "TreeWalker", "addons.register"]]
   ];
   for (const [id, needles] of sigs) {
     const src = read(path.join(addonsDir, `${id}.js`)) || "";
