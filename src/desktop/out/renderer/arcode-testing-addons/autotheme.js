@@ -20,13 +20,15 @@
     });
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function defaults() { return { enabled: true, light: "paper", dark: "midnight" }; }
+  function defaults() { return { enabled: false, light: "paper", dark: "midnight" }; }
   function load() {
     var d = defaults();
     try {
       var raw = JSON.parse(localStorage.getItem(STORE) || "null");
       if (raw && typeof raw === "object") {
-        d.enabled = raw.enabled !== false;
+        // Only a versioned store records an explicit choice; the old unversioned
+        // auto-save (enabled:true written on every boot) is ignored.
+        if (raw.v === 2 && typeof raw.enabled === "boolean") d.enabled = raw.enabled;
         if (LIGHT.some(function (x) { return x[0] === raw.light; })) d.light = raw.light;
         if (DARK.some(function (x) { return x[0] === raw.dark; })) d.dark = raw.dark;
       }
@@ -34,8 +36,7 @@
     return d;
   }
   var cfg = load();
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(cfg)); } catch (e) {} }
-  save();
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ v: 2, enabled: cfg.enabled, light: cfg.light, dark: cfg.dark })); } catch (e) {} }
 
   var timerId = 0;
   var applying = false;

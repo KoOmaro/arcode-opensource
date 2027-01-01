@@ -599,6 +599,16 @@ async function runLive() {
       const at = window.ArcodeTesting;
       const ids = ['newyear','wrapped','resolutions','backup','focus','chains','expander','clipbar','aliases','pins','autotheme','chimes'];
       const manifest = at.state().addons.manifest || [];
+      // Ambient/effect addons ship off by default; switch any not-yet-loaded
+      // pack addon on here so the pack still exercises every surface and API path.
+      {
+        const have = at.state().addons.loaded || [];
+        for (const id of ids) {
+          if (!have.includes(id)) { try { await at.addons.setEnabled(id, true); } catch (err) {} }
+        }
+      }
+      { const tb = Date.now(); while (Date.now() - tb < 20000) { const s = at.addons.state(); const ld = s.loaded || {}; const loading = ids.some(id => ld[id] && ld[id].error === 'loading'); const pend = ids.filter(id => !(ld[id] && ld[id].error !== 'loading')).length; if (!loading && pend === 0) break; await wait(100); } }
+      if (at.openAddons) { try { at.openAddons(); } catch (err) {} await wait(300); }
       const surfaces = ids.map(id => document.querySelectorAll('#at-addons-surfaces .at-addon-surface[data-addon="' + id + '"]').length);
       const titles = at.actions.list().map(a => a.title || '');
 
@@ -709,8 +719,10 @@ async function runLive() {
       // Auto Theme: day/night mapping
       let atRes = { err: 'no api' };
       if (at.autotheme) {
+        at.autotheme.set({ enabled: true });
         const st = at.autotheme.state();
         atRes = { enabled: st.enabled, day: at.autotheme.desired(new Date(2026, 0, 1, 12, 0)), night: at.autotheme.desired(new Date(2026, 0, 1, 22, 0)), lightOpts: at.autotheme.themes().light.length, darkOpts: at.autotheme.themes().dark.length };
+        at.autotheme.set({ enabled: false });
       }
 
       // Queue Chimes: play test chime
