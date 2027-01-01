@@ -139,7 +139,11 @@
   }
 
   function onVis() { if (on) { if (document.hidden) stop(); else if (!raf) raf = requestAnimationFrame(frame); } }
-  function onResize() { if (canvas) resize(); }
+  var resizeTimer = 0;
+  function onResize() {
+    if (!canvas || resizeTimer) return;
+    resizeTimer = setTimeout(function () { resizeTimer = 0; if (canvas) resize(); }, 150);
+  }
 
   ensureStyle();
   window.addEventListener("resize", onResize);

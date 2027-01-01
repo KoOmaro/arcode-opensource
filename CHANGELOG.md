@@ -5,6 +5,23 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+### Fixed - Window resize no longer kills the app on Linux
+
+- **Renderer killed by an external SIGTERM (earlyoom / OOM watchdog) now
+  reloads in place instead of dropping into the "window terminated"
+  recovery dialog.** `render-process-gone` with `reason: 'killed'`
+  (`exitCode: 61696` = 0xF100, Chromium's sandbox SIGTERM exit) while the
+  window is still open and not closing triggers `webContents.reload()`,
+  bounded to 3 reloads per 60 s before falling back to the existing
+  recovery dialog. `src/desktop/out/main/desktop-DIc21bio.js`.
+- **Resize drags no longer reallocate full-window canvases per event.**
+  The Happy New Year overlay resized its canvas on every `resize` event
+  (width only, one fresh W*dpr x H*dpr buffer per event) and the Wallpaper
+  and Rune Embers addons did the same; all three now debounce to 150 ms,
+  skip unchanged sizes, and the New Year overlay also resizes height and
+  restores the dpr transform. `happy-new-year.js`,
+  `arcode-testing-addons/wallpaper.js`, `arcode-testing-addons/runeembers.js`.
+
 ## [2027.2.28.6-v2-beta] - 2027-01-01
 
 ### Added - New Year 2027 addon pack + opening animation

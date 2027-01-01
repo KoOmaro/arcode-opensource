@@ -221,10 +221,22 @@
     state.canvas = canvas;
     if (canvas && !reduced) startParticles(canvas);
 
+    var resizeTimer = 0;
     var L = {
       resize: function () {
-        var c = document.getElementById("ahn-canvas");
-        if (c) { c.width = Math.floor((window.innerWidth || 1280) * Math.min(2, window.devicePixelRatio || 1)); }
+        if (resizeTimer) return;
+        resizeTimer = setTimeout(function () {
+          resizeTimer = 0;
+          var c = document.getElementById("ahn-canvas");
+          if (!c) return;
+          var dpr = Math.min(2, window.devicePixelRatio || 1);
+          var w = Math.max(1, Math.floor((window.innerWidth || 1280) * dpr));
+          var h = Math.max(1, Math.floor((window.innerHeight || 720) * dpr));
+          if (c.width !== w) c.width = w;
+          if (c.height !== h) c.height = h;
+          var ctx = c.getContext && c.getContext("2d");
+          if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }, 150);
       }
     };
     state.listeners = L;
