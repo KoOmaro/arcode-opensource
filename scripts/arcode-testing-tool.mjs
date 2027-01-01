@@ -316,6 +316,16 @@ async function runLive() {
       if (r.exceptionDetails) throw new Error(String(r.exceptionDetails.exception?.description || "eval error").slice(0, 300));
       return r.result?.value;
     };
+    const waitAddonsLoaded = async (maxMs) => {
+      const t0 = Date.now();
+      const limit = maxMs || 30000;
+      while (Date.now() - t0 < limit) {
+        const settled = await evalJs(`(() => { const at = window.ArcodeTesting; const s = at && at.addons && at.addons.state ? at.addons.state() : null; if (!s || s.status !== "ready") return false; const ld = s.loaded || {}; const loading = Object.keys(ld).some((id) => ld[id] && ld[id].error === "loading"); const pend = (s.manifest || []).filter((e) => e && e.enabledByDefault !== false && !(ld[e.id] && ld[e.id].error !== "loading")).length; return !loading && pend === 0; })()`);
+        if (settled) return Date.now() - t0;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      return -1;
+    };
     await send("Runtime.enable");
 
     let ready = false;
@@ -433,7 +443,7 @@ async function runLive() {
 
     // 8. addon loader: manifest + sample addon loaded, surface rendered
     await evalJs(`(async () => { window.ArcodeTesting.closeAll(); window.ArcodeTesting.openAddons(); await new Promise(r => setTimeout(r, 400)); })()`);
-    await new Promise((r) => setTimeout(r, 1200));
+    await waitAddonsLoaded(45000);
     const addons = await evalJs(`(() => { const st = window.ArcodeTesting.state().addons; return { status: st.status, error: st.error, manifest: st.manifest, loaded: st.loaded, surfaces: document.querySelectorAll('#at-addons-surfaces .at-addon-surface').length, toggle: !!document.querySelector('[data-at-addon-toggle="hello-world"]') }; })()`);
     check("addon manifest loaded with hello-world", addons.status === "ready" && addons.manifest.includes("hello-world"), JSON.stringify(addons));
     check("sample addon loaded and rendered surface", addons.loaded.includes("hello-world") && addons.surfaces >= 1, JSON.stringify(addons));
@@ -478,7 +488,8 @@ async function runLive() {
     const pack = await evalJs(`(async () => {
       const wait = (ms) => new Promise(r => setTimeout(r, ms));
       const at = window.ArcodeTesting;
-      at.openAddons(); await wait(250);
+      at.openAddons();
+      { const tb = Date.now(); while (Date.now() - tb < 30000) { const s = at.addons.state(); const ld = s.loaded || {}; const loading = Object.keys(ld).some((id) => ld[id] && ld[id].error === 'loading'); const pend = (s.manifest || []).filter((e) => e && e.enabledByDefault !== false && !(ld[e.id] && ld[e.id].error !== 'loading')).length; if (s.status === 'ready' && !loading && pend === 0) break; await wait(100); } }
       const want = ['auto-continue','prompt-library','usage-ledger','session-exporter','dom-xray','selftest'];
       const manifest = at.state().addons.manifest || [];
       const surfaces = want.map(id => document.querySelectorAll('#at-addons-surfaces .at-addon-surface[data-addon="' + id + '"]').length);
