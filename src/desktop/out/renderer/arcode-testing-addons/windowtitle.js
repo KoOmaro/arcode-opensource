@@ -41,7 +41,7 @@
   }
 
   function titleFor(b) {
-    if (!AT.windowtitle.enabled()) return base;
+    if (!on) return base;
     if (b.busy) return base + " — working…";
     if (b.running) return base + " — queue running";
     return base;
