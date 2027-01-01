@@ -1,7 +1,7 @@
 {
   "name": "Arcode Testing Addons",
-  "version": "1.1.0",
-  "description": "Manifest for the experimental Arcode testing addon loader (arcode-testing-features.js) — includes the 2027 New Year pack.",
+  "version": "1.2.0",
+  "description": "Manifest for the experimental Arcode testing addon loader (arcode-testing-features.js) — 2027 New Year pack, Rune UI pack and Agent Theater wave.",
   "addons": [
     {
       "id": "hello-world",
@@ -179,6 +179,330 @@
       "name": "Queue Chimes",
       "description": "Soft WebAudio three-note chime when a Prompt Queue item completes and a low tone on failure, with an in-app counter.",
       "entry": "chimes.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runeskin",
+      "name": "Rune Skin",
+      "description": "Ten token-level Rune skins (Gilded, Stave, Pine, Abyss, Terminal, Blueprint, Pulp, Vapor, Pixel, Holo) applied by overriding the --kit-* design tokens.",
+      "entry": "runeskin.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runeframes",
+      "name": "Rune Frames",
+      "description": "Gilded double frames with an inner hairline on panels, cards, the Command Center and addon surfaces.",
+      "entry": "runeframes.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runerarity",
+      "name": "Rune Rarity",
+      "description": "Deterministic rarity tiers (common to legendary) as a coloured rail and label on every Addon Loader card.",
+      "entry": "runerarity.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runekeycaps",
+      "name": "Rune Keycaps",
+      "description": "3D keycap styling for kbd shortcut chips: top highlight, 3px base, press travel.",
+      "entry": "runekeycaps.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runemotion",
+      "name": "Rune Motion",
+      "description": "Spring-feel entrance animations for panels, toasts and addon surfaces; honours prefers-reduced-motion.",
+      "entry": "runemotion.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runerunes",
+      "name": "Rune Runes",
+      "description": "Elder Futhark ornament layer: rune dividers, header glyphs and a 12-rune glyph strip (all decorative, aria-hidden).",
+      "entry": "runerunes.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runehud",
+      "name": "Rune HUD",
+      "description": "Slim bottom status bar: clock, queue depth, fuel percentage and idle/streaming indicator.",
+      "entry": "runehud.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runeembers",
+      "name": "Rune Embers",
+      "description": "Ambient canvas particle layer behind the UI: embers, snow, dust or sparks. Pauses when hidden.",
+      "entry": "runeembers.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "runecursor",
+      "name": "Rune Cursor",
+      "description": "Custom SVG glyph cursors: arrow, sword, key, quill.",
+      "entry": "runecursor.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "agenttheater",
+      "name": "Agent Theater",
+      "description": "Live mission-control showcase: state ribbon, agent cards, ticker feed, queue lanes and fuel meter in overlay or corner dock mode.",
+      "entry": "agenttheater.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "themestudio",
+      "name": "Theme Studio",
+      "description": "Custom CSS editor plus Glass, Neon Grid, CRT Green and Paper presets, kept across boots.",
+      "entry": "themestudio.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "wallpaper",
+      "name": "Wallpaper",
+      "description": "Animated canvas backdrop: aurora, starfield, matrix rain or particles, with opacity control.",
+      "entry": "wallpaper.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "crtmode",
+      "name": "CRT Mode",
+      "description": "Scanlines, vignette and a soft phosphor glow overlay with three strength levels.",
+      "entry": "crtmode.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "focusspotlight",
+      "name": "Focus Spotlight",
+      "description": "While the composer has focus, dims and blurs the rest of the UI; restores on blur.",
+      "entry": "focusspotlight.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "cursorfx",
+      "name": "Cursor FX",
+      "description": "Gold click ripples and a soft glow that follows the cursor.",
+      "entry": "cursorfx.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "chatoutline",
+      "name": "Chat Outline",
+      "description": "Table of contents rail for the chat: prompts and headings with click-to-jump.",
+      "entry": "chatoutline.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "codeenhancer",
+      "name": "Code Enhancer",
+      "description": "Per-codeblock toolbar: language chip, wrap toggle, line numbers and copy.",
+      "entry": "codeenhancer.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "streammeter",
+      "name": "Stream Meter",
+      "description": "Floating gauge showing live chars/sec while a reply streams, plus the session peak.",
+      "entry": "streammeter.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "zenchat",
+      "name": "Zen Chat",
+      "description": "Fades sidebar, toolbars and header while the composer is focused; restores on blur.",
+      "entry": "zenchat.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "widechat",
+      "name": "Wide Chat",
+      "description": "Widens the message column and composer to 1120px or full width.",
+      "entry": "widechat.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "turnstats",
+      "name": "Turn Stats",
+      "description": "Chip above the composer with user/agent turns, elapsed clock and chars in/out.",
+      "entry": "turnstats.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "quickdock",
+      "name": "Quick Dock",
+      "description": "Floating bottom dock of one-click buttons for Palette, Fuel, Queue, Addons, New and Home.",
+      "entry": "quickdock.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "radialmenu",
+      "name": "Radial Menu",
+      "description": "Eight-wedge radial command menu that opens at the last cursor position.",
+      "entry": "radialmenu.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "cheatsheet",
+      "name": "Cheatsheet",
+      "description": "Keyboard shortcut reference overlay; Alt+H toggles it.",
+      "entry": "cheatsheet.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "idlescreen",
+      "name": "Idle Screen",
+      "description": "Full-screen clock overlay after a chosen idle time; any input wakes the app.",
+      "entry": "idlescreen.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "soundscape",
+      "name": "Soundscape",
+      "description": "WebAudio ambience generator: rain, wind or a low drone built from filtered noise and oscillators.",
+      "entry": "soundscape.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "bootsplash",
+      "name": "Boot Splash",
+      "description": "Short title card on load with a progress bar and rune line; replay on demand.",
+      "entry": "bootsplash.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "sessionboard",
+      "name": "Session Board",
+      "description": "Floating kanban board of the Prompt Queue: To do / Doing / Done with Run next and Clear done.",
+      "entry": "sessionboard.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "agentconstellation",
+      "name": "Agent Constellation",
+      "description": "SVG node map of the conversation; click a node to jump to that turn.",
+      "entry": "agentconstellation.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "promptpalette",
+      "name": "Prompt Palette",
+      "description": "Editable chip strip above the composer: one click fills the prompt.",
+      "entry": "promptpalette.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "windowtitle",
+      "name": "Window Title",
+      "description": "Live window title: idle, working while the agent replies, queue running during a run.",
+      "entry": "windowtitle.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "addondock",
+      "name": "Addon Dock",
+      "description": "Slim left-edge rail with icons for the four core panels and a queue depth badge.",
+      "entry": "addondock.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "readingruler",
+      "name": "Reading Ruler",
+      "description": "Translucent band that follows the cursor down the page for long answers.",
+      "entry": "readingruler.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "focuspeek",
+      "name": "Focus Peek",
+      "description": "Hold Alt+backtick for a translucent mini-map of the conversation; release to return.",
+      "entry": "focuspeek.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "opsdeck",
+      "name": "Ops Deck",
+      "description": "Landing card grid on an empty chat: Palette, Fuel, Queue, Addons, Agent Theater, starter prompt.",
+      "entry": "opsdeck.js",
+      "version": "1.0.0",
+      "author": "exchange",
+      "enabledByDefault": true
+    },
+    {
+      "id": "chatfind",
+      "name": "Chat Find",
+      "description": "Ctrl+F find bar for the chat: highlights hits, counts them, steps through with Enter.",
+      "entry": "chatfind.js",
       "version": "1.0.0",
       "author": "exchange",
       "enabledByDefault": true
