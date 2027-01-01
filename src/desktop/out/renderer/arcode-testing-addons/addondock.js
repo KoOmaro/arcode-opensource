@@ -33,7 +33,8 @@
       '#' + RAIL_ID + ' .ad-badge{position:absolute;top:-3px;right:-3px;min-width:14px;height:14px;border-radius:7px;background:var(--kit-accent,#d9a84e);' +
         'color:#10131c;font:9px/14px ui-monospace,Consolas,monospace;text-align:center;padding:0 3px;display:none}' +
       '#' + RAIL_ID + ' .ad-badge.on{display:block}' +
-      '.at-ad-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}';
+      '.at-ad-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}' +
+        'body #at-opsdeck{left:60px}';
   }
   function ensureStyle() {
     var el = document.getElementById(STYLE_ID);

@@ -17,7 +17,7 @@
   var el = null, poll = 0, lastLen = -1, lastT = 0, cps = 0, peak = 0, active = false;
 
   function css() {
-    return '#' + BOX_ID + '{position:fixed;right:12px;bottom:36px;z-index:56;display:flex;align-items:center;gap:8px;padding:4px 10px;' +
+    return '#' + BOX_ID + '{position:fixed;right:12px;bottom:calc(58px + var(--at-rh-h,0px));z-index:56;display:flex;align-items:center;gap:8px;padding:4px 10px;' +
         'border-radius:999px;background:rgba(8,12,20,.88);border:1px solid rgba(160,190,255,.22);font:11px/1.4 ui-monospace,Consolas,monospace;color:#9fb4d6;' +
         'pointer-events:none;transition:opacity .25s}' +
       '#' + BOX_ID + '.at-sm-idle{opacity:.45}' +

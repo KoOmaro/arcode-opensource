@@ -27,7 +27,11 @@
       '#at-runehud .rh-live{width:7px;height:7px;border-radius:50%;background:#ffcc4d;display:inline-block;opacity:0;transition:opacity .2s}' +
       '#at-runehud .rh-live.on{opacity:1;animation:rh-pulse 1s ease-in-out infinite}' +
       '@keyframes rh-pulse{0%,100%{opacity:.35}50%{opacity:1}}' +
-      'body.at-rh-on{padding-bottom:24px}' +
+      'body.at-rh-on{--at-rh-h:24px}' +
+      'body.at-rh-on .oc-toolbar{bottom:24px}' +
+      'body.at-rh-on #ui-bar{bottom:24px}' +
+      'body.at-rh-on #root{padding-bottom:calc(var(--oc-toolbar-height,48px) + 24px)}' +
+      'body.at-rh-on #ui-toast{bottom:76px}' +
       '.at-rh-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}' +
       '.at-rh-row .at-chip{font-family:ui-monospace,Consolas,monospace}';
   }

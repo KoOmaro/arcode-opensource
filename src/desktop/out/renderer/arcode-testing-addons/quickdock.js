@@ -26,7 +26,7 @@
   ];
 
   function css() {
-    return '#' + DOCK_ID + '{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;' +
+    return '#' + DOCK_ID + '{position:fixed;left:50%;bottom:calc(58px + var(--at-rh-h,0px));transform:translateX(-50%);display:flex;gap:4px;align-items:center;' +
         'padding:5px 7px;border-radius:999px;background:rgba(10,14,22,.88);border:1px solid rgba(160,190,255,.22);' +
         'box-shadow:0 10px 34px rgba(0,0,0,.45);backdrop-filter:blur(10px);z-index:58;font:11px/1 "Segoe UI",Roboto,sans-serif}' +
       '#' + DOCK_ID + ' button{border:0;background:none;color:#c9d6ee;padding:5px 10px;border-radius:999px;cursor:pointer;font:inherit;letter-spacing:.02em}' +

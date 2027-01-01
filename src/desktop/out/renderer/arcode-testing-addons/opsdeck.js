@@ -22,7 +22,7 @@
     { title: "Command Center", blurb: "Search every action", glyph: "⌘", run: function () { AT.openPalette(); } },
     { title: "Fuel Gauge", blurb: "Usage at a glance", glyph: "%", run: function () { AT.openFuel(); } },
     { title: "Prompt Queue", blurb: "Stage a run of prompts", glyph: "≡", run: function () { AT.openQueue(); } },
-    { title: "Addon Loader", blurb: "25+ packs to toggle", glyph: "◇", run: function () { AT.openAddons(); } },
+    { title: "Addon Loader", blurb: "Search and toggle addons", glyph: "◇", run: function () { AT.openAddons(); } },
     { title: "Agent Theater", blurb: "Watch the agent work", glyph: "▣", run: function () { if (AT.agenttheater) AT.agenttheater.toggle(); } },
     { title: "Starter prompt", blurb: "Explain this codebase", glyph: "✎", run: function () { if (AT.composer && AT.composer.fill) { AT.composer.fill("Explain this codebase"); AT.toast("Starter prompt inserted"); } } }
   ];
@@ -58,6 +58,12 @@
     } catch (e) { return false; }
   }
 
+  function packCountText() {
+    var n = 0;
+    try { n = (AT.addons && AT.addons.list ? AT.addons.list().length : 0) || 0; } catch (e) { n = 0; }
+    return n ? n + " packs to toggle" : "Browse and toggle addons";
+  }
+
   function build() {
     ensureStyle();
     if (deck) return deck;
@@ -66,7 +72,7 @@
     deck.setAttribute("aria-label", "Ops Deck");
     deck.innerHTML = '<h4>Ops Deck</h4>' + CARDS.map(function (c, i) {
       return '<button type="button" data-od="' + i + '"><span class="od-g">' + c.glyph + '</span>' +
-        '<span><span class="od-t">' + c.title + '</span><br><span class="od-b">' + c.blurb + '</span></span></button>';
+        '<span><span class="od-t">' + c.title + '</span><br><span class="od-b">' + (c.title === "Addon Loader" ? packCountText() : c.blurb) + '</span></span></button>';
     }).join("");
     document.body.appendChild(deck);
     deck.addEventListener("click", function (e) {
