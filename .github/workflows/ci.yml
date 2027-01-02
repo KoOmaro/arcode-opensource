@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Update assets match the target architecture
+        run: node --test scripts/test-update-assets.mjs
+
       - name: Patch tool reports the source bundle is already patched
         run: node scripts/apply-opensource-patch.mjs src/desktop --check --json
 
@@ -51,3 +54,4 @@ jobs:
 
       - name: Source inventory
         run: node scripts/inventory.mjs --top 5
+
