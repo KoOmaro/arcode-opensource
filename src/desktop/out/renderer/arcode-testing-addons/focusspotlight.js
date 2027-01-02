@@ -64,7 +64,7 @@
         '<div class="at-row at-row-gap"><b>Focus Spotlight</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-fs-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Dim while typing"><input type="checkbox" data-at-fs-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Dim while typing"><input type="checkbox" aria-label="Dim while typing" data-at-fs-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-fs-row"><span class="at-hint">dim</span><input type="range" min="20" max="80" step="5" value="' + Math.round(dim * 100) + '" data-at-fs-dim style="flex:1 1 120px" /><span class="at-hint" data-at-fs-dimv>' + Math.round(dim * 100) + '%</span></div>' +
         '<div class="at-addon-desc">While the composer is focused, the rest of the UI dims and blurs. Blur restores on blur.</div>' +
