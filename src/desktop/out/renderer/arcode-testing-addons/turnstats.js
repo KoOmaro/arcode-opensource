@@ -76,7 +76,7 @@
           '<span class="at-chip" data-tone="muted"><span data-at-tsx-n>' + st.user + 'u · ' + st.agent + 'a</span></span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-tsx-reset>Reset clock</button>' +
-          '<label class="at-switch" title="Session chip"><input type="checkbox" data-at-tsx-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Session chip"><input type="checkbox" aria-label="Session chip" data-at-tsx-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-addon-desc">Chip above the composer: user / agent turns, elapsed clock, chars in / out for the session.</div>' +
       '</div>';
