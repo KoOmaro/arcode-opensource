@@ -238,9 +238,16 @@
     return true;
   }
   function queueClearDone() {
+    var done = 0;
+    for (var i = 0; i < queue.length; i++) if (queue[i].status !== "pending" && queue[i].status !== "running") done++;
+    if (!done) { toast("Nothing to clear"); return false; }
+    var ok = true;
+    try { ok = window.confirm("Remove " + done + " finished queue item" + (done === 1 ? "" : "s") + "?"); } catch (e) { ok = true; }
+    if (!ok) return false;
     queue = queue.filter(function (q) { return q.status === "pending" || q.status === "running"; });
     saveQueue();
     renderQueue();
+    return true;
   }
   function queueClearAll() {
     if (!queue.length) { toast("Queue is already empty"); return false; }
