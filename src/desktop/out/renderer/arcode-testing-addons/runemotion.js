@@ -64,7 +64,7 @@
         '<div class="at-row at-row-gap"><b>Rune Motion</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-rm-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Spring entrances"><input type="checkbox" data-at-rm-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Spring entrances"><input type="checkbox" aria-label="Spring entrances" data-at-rm-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-rm-preview"><span class="at-rm-ball" data-at-rm-ball></span><span class="at-addon-desc">Click the orb: spring bounce preview (skipped under reduced motion).</span></div>' +
         '<div class="at-addon-desc">Spring entrances for panels, toasts and addon surfaces; respects prefers-reduced-motion.</div>' +
