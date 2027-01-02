@@ -111,7 +111,7 @@
         '<div class="at-row at-row-gap"><b>Ops Deck</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-od-chip>' + (on ? (isEmptyChat() ? "showing" : "idle") : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Empty-chat landing deck"><input type="checkbox" data-at-od-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Empty-chat landing deck"><input type="checkbox" aria-label="Empty-chat landing deck" data-at-od-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-od-row">' + CARDS.map(function (c) { return '<span class="at-chip" data-tone="muted">' + c.glyph + ' ' + c.title + '</span>'; }).join("") + '</div>' +
         '<div class="at-addon-desc">Landing card grid on an empty chat: Palette, Fuel, Queue, Addons, Agent Theater, starter prompt. Hides once the chat has turns.</div>' +
