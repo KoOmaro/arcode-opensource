@@ -82,7 +82,7 @@
         '<div class="at-row at-row-gap"><b>Reading Ruler</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-rr-chip>' + (on ? height + "px" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Cursor-following band"><input type="checkbox" data-at-rr-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Cursor-following band"><input type="checkbox" aria-label="Cursor-following band" data-at-rr-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-rr-row"><span class="at-hint">height</span>' +
           '<input type="range" min="18" max="120" step="6" value="' + height + '" data-at-rr-h style="flex:1 1 120px" />' +
