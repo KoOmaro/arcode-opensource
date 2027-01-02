@@ -1659,7 +1659,9 @@
       clearDone: queueClearDone,
       runNext: queueRunNext,
       runAll: queueRunAll,
-      runItem: queueRunItemById
+      runItem: queueRunItemById,
+      clearDone: queueClearDone,
+      clearAll: queueClearAll
     },
     addons: {
       state: function () { return addonsState; },
