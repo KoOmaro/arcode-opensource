@@ -69,7 +69,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-bs-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-bs-play>Replay</button>' +
-          '<label class="at-switch" title="Title card on load"><input type="checkbox" data-at-bs-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Title card on load"><input type="checkbox" aria-label="Title card on load" data-at-bs-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-addon-desc">Short title card on load: wordmark, thin progress bar, rune line, fades out in about 1.5 s. Replay any time.</div>' +
       '</div>';
