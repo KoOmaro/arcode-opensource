@@ -19,7 +19,9 @@
   var cfg = { open: false, mode: "overlay" };
   try {
     var raw = JSON.parse(localStorage.getItem(STORE) || "{}");
-    if (raw && typeof raw === "object") { cfg.open = !!raw.open; if (raw.mode === "dock") cfg.mode = "dock"; }
+    // Only the mode persists. "open" is runtime state: restoring it would put a
+    // full-screen blocking overlay back over the app on the next addon load.
+    if (raw && typeof raw === "object") { if (raw.mode === "dock") cfg.mode = "dock"; }
   } catch (e) {}
 
   var root = null;
@@ -38,7 +40,7 @@
     });
   }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify(cfg)); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify({ mode: cfg.mode })); } catch (e) {}
   }
   function oneLine(s, n) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, n || 90); }
 
@@ -114,7 +116,7 @@
         '<span class="ath-clock">fuel <b data-ath-fuel>--</b>%</span>' +
         '<span style="flex:1 1 auto"></span>' +
         '<button type="button" class="ath-close" data-ath-mode>Dock</button>' +
-        '<button type="button" class="ath-close" data-ath-close>Esc</button>' +
+        '<button type="button" class="ath-close" data-ath-close title="Close (Esc)">Esc</button>' +
       '</div>' +
       '<div class="ath-grid" data-ath-grid></div>' +
       '<div class="ath-feed" data-ath-feed>waiting for agent activity…</div>' +
@@ -125,6 +127,11 @@
       '</div>';
     document.body.appendChild(root);
     root.querySelector("[data-ath-close]").addEventListener("click", function () { hide(); AT.toast("Agent Theater hidden"); });
+    root.addEventListener("click", function (e) {
+      var tg = e.target;
+      if (tg && tg.closest && tg.closest("button, .ath-card, .ath-feed")) return;
+      hide(); AT.toast("Agent Theater hidden");
+    });
     root.querySelector("[data-ath-mode]").addEventListener("click", function () {
       cfg.mode = cfg.mode === "dock" ? "overlay" : "dock";
       root.setAttribute("data-mode", cfg.mode);
@@ -216,6 +223,7 @@
 
   function show() {
     cfg.open = true; save();
+    if (cfg.mode === "overlay") { try { if (AT.closeAll) AT.closeAll(); } catch (e) {} }
     build();
     root.hidden = false;
     startedAt = 0; lastLen = -1;
@@ -243,17 +251,12 @@
   // Auto-open when the agent goes busy (optional? default off to avoid surprise)
   function onKey(e) {
     if (e.key === "Escape" && cfg.open && !e.ctrlKey && !e.altKey && !e.metaKey) {
-      // only when the app has no other panel open
-      var anyPanel = ["at-palette-wrap", "at-fuel", "at-queue", "at-addons"].some(function (id) {
-        var el = document.getElementById(id);
-        return el && !el.hidden;
-      });
-      if (!anyPanel) { hide(); }
+      hide();
     }
   }
 
   ensureStyle();
-  if (cfg.open) { build(); startLoop(); }
+  save();
   window.addEventListener("keydown", onKey);
 
   function render(box) {
@@ -302,7 +305,7 @@
   AT.addons.register({
     id: "agenttheater",
     name: "Agent Theater",
-    version: "1.0.0",
+    version: "1.0.1",
     slots: { render: render, palette: palette },
     dispose: function () {
       palette.length = 0;

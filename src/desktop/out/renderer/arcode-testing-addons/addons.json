@@ -1,6 +1,6 @@
 {
   "name": "Arcode Testing Addons",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Manifest for the experimental Arcode testing addon loader (arcode-testing-features.js) — 2027 New Year pack, Rune UI pack and Agent Theater wave.",
   "addons": [
     {
@@ -269,7 +269,7 @@
       "name": "Agent Theater",
       "description": "Live mission-control showcase: state ribbon, agent cards, ticker feed, queue lanes and fuel meter in overlay or corner dock mode.",
       "entry": "agenttheater.js",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "exchange",
       "enabledByDefault": true
     },
