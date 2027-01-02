@@ -124,7 +124,7 @@
           '<span class="at-chip" data-tone="' + (cfg.on ? "ok" : "muted") + '" data-at-pp-chip>' + (cfg.on ? ps.length + " chips" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-pp-reset>Reset</button>' +
-          '<label class="at-switch" title="Chip strip above the composer"><input type="checkbox" data-at-pp-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Chip strip above the composer"><input type="checkbox" aria-label="Chip strip above the composer" data-at-pp-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-pp-row"><input class="at-pp-in" data-at-pp-in placeholder="Add a prompt chip…" maxlength="160" />' +
           '<button type="button" class="at-btn at-btn-s" data-at-pp-add>Add</button></div>' +
