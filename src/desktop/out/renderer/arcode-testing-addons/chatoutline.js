@@ -161,7 +161,7 @@
           '<span class="at-chip" data-tone="muted"><span data-co-count>0</span> entries</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-co-scan>Scan</button>' +
-          '<label class="at-switch" title="Floating outline rail"><input type="checkbox" data-at-co-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Floating outline rail"><input type="checkbox" aria-label="Floating outline rail" data-at-co-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-co-list" data-co-list></div>' +
         '<div class="at-addon-desc">Table of contents for the chat: user prompts and headings with click-to-jump. Floating rail on the right when on.</div>' +
