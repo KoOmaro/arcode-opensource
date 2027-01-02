@@ -92,7 +92,7 @@
         '<div class="at-row at-row-gap"><b>Addon Dock</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-ad-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Left-edge panel rail"><input type="checkbox" data-at-ad-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Left-edge panel rail"><input type="checkbox" aria-label="Left-edge panel rail" data-at-ad-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-ad-row">' + ITEMS.map(function (it) {
           return '<span class="at-chip" data-tone="muted">' + it.glyph + ' ' + it.label + '</span>';
