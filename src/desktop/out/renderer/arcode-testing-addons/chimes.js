@@ -104,7 +104,7 @@
           '<span class="at-addon-ver" data-at-cm-count></span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-cm-test>Test chime</button>' +
-          '<label class="at-switch" title="Play chimes on queue completion"><input type="checkbox" data-at-cm-on' + (cfg.enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Play chimes on queue completion"><input type="checkbox" aria-label="Play chimes on queue completion" data-at-cm-on' + (cfg.enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-addon-desc">Three-note chime when a queued prompt finishes; low two-note tone on failure.</div>' +
       '</div>';
