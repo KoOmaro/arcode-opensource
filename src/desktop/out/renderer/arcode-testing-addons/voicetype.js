@@ -455,7 +455,7 @@
         '<div class="at-row at-row-gap"><b>Voice Type</b>' +
           '<span class="at-chip" data-tone="' + (listening ? "ok" : errText ? "bad" : "muted") + '" data-at-vt-chip>' + chipText + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Show the mic orb"><input type="checkbox" data-at-vt-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Show the mic orb"><input type="checkbox" aria-label="Show the mic orb" data-at-vt-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-vt-row">' +
           '<button type="button" class="at-vt-btn" data-at-vt-btn>' + ((listening || starting) ? "Stop dictation" : "Start dictation") + '</button>' +
