@@ -64,7 +64,7 @@
         '<div class="at-row at-row-gap"><b>Rune Frames</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-rf-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Gilded double frames"><input type="checkbox" data-at-rf-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Gilded double frames"><input type="checkbox" aria-label="Gilded double frames" data-at-rf-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-rf-row"><span class="at-rf-box">Gilded outer ring</span><span class="at-rf-box">Inner hairline</span><span class="at-rf-box">Corner bevel</span></div>' +
         '<div class="at-addon-desc">Double gold frame on panels, surfaces, cards and the Command Center.</div>' +
