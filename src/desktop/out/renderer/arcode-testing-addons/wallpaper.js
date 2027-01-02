@@ -130,7 +130,7 @@
         '<div class="at-row at-row-gap"><b>Wallpaper</b>' +
           '<span class="at-chip" data-tone="' + (cfg.on ? "ok" : "muted") + '" data-at-wp-chip>' + (cfg.on ? KINDS[cfg.kind] : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Animated backdrop"><input type="checkbox" data-at-wp-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Animated backdrop"><input type="checkbox" aria-label="Animated backdrop" data-at-wp-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-row at-row-gap" style="margin-top:6px">' +
           Object.keys(KINDS).map(function (k) { return '<button type="button" class="at-btn at-btn-s" data-at-wp-kind="' + k + '">' + KINDS[k] + '</button>'; }).join("") +
