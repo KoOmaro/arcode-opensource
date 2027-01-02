@@ -79,7 +79,7 @@
         '<div class="at-row at-row-gap"><b>Quick Dock</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-qd-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Floating quick dock"><input type="checkbox" data-at-qd-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Floating quick dock"><input type="checkbox" aria-label="Floating quick dock" data-at-qd-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-qd-row">' + ITEMS.map(function (it) {
           return '<span class="at-chip" data-tone="muted">' + it.label + (it.key ? ' <span class="at-kbd">' + it.key + '</span>' : '') + '</span>';
