@@ -112,7 +112,7 @@
           '<span class="at-chip" data-tone="ok" data-at-ex-chip>' + (enabled ? "on" : "off") + '</span>' +
           '<span class="at-addon-ver" data-at-ex-count></span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Enable expansion"><input type="checkbox" data-at-ex-on' + (enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Enable expansion"><input type="checkbox" aria-label="Enable expansion" data-at-ex-on' + (enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-ex-list" data-at-ex-list></div>' +
         '<div class="at-row at-row-gap">' +
