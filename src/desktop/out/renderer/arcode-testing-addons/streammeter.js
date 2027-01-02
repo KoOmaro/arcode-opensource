@@ -95,7 +95,7 @@
           '<span class="at-chip" data-tone="muted"><span data-at-sm-cps>0</span> c/s · peak <span data-at-sm-peak>' + peak + '</span></span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-sm-peak>Reset peak</button>' +
-          '<label class="at-switch" title="Live streaming gauge"><input type="checkbox" data-at-sm-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Live streaming gauge"><input type="checkbox" aria-label="Live streaming gauge" data-at-sm-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-addon-desc">Floating gauge: live chars/sec while a reply streams, plus the session peak. Idles to a dim chip.</div>' +
       '</div>';
