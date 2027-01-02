@@ -74,7 +74,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-rn-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-rn-step>Step rune</button>' +
-          '<label class="at-switch" title="Rune ornaments"><input type="checkbox" data-at-rn-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Rune ornaments"><input type="checkbox" aria-label="Rune ornaments" data-at-rn-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         stripHtml() +
         '<div class="at-rn-note">Elder Futhark glyphs are decorative only (aria-hidden). English labels stay readable.</div>' +
