@@ -61,7 +61,7 @@
         '<div class="at-row at-row-gap"><b>Rune Keycaps</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-kc-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="3D keycap styling"><input type="checkbox" data-at-kc-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="3D keycap styling"><input type="checkbox" aria-label="3D keycap styling" data-at-kc-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-kc-demo"><kbd>Ctrl</kbd><span>+</span><kbd>K</kbd><span>Command Center</span><kbd>Alt</kbd><span>+</span><kbd>A</kbd><span>Addons</span></div>' +
         '<div class="at-addon-desc">3D keycap chips for every kbd shortcut: top highlight, 3px base, press travel.</div>' +
