@@ -213,7 +213,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-cf-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-cf-open>Open find</button>' +
-          '<label class="at-switch" title="Ctrl+F in chat"><input type="checkbox" data-at-cf-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Ctrl+F in chat"><input type="checkbox" aria-label="Ctrl+F in chat" data-at-cf-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-cf-row"><span class="at-chip" data-tone="muted"><span class="at-kbd">Ctrl</span> + <span class="at-kbd">F</span> find</span>' +
           '<span class="at-chip" data-tone="muted"><span class="at-kbd">Enter</span> next</span>' +
