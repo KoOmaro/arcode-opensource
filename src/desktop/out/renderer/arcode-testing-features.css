@@ -542,6 +542,41 @@ html[data-arcode-theme="glassmorphism"] .at-palette {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Rune UI pack master toggle */
+.at-runepack { display: block; }
+.at-pack-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--at-border-soft);
+  background: color-mix(in srgb, var(--at-bg-2) 70%, transparent);
+}
+.at-pack-meta { min-width: 0; }
+.at-pack-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--at-text);
+}
+.at-pack-sub {
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--at-muted);
+}
+.at-pack-toggle { flex: 0 0 auto; white-space: nowrap; }
+.at-pack-toggle.is-on {
+  border-color: color-mix(in srgb, var(--at-ok) 46%, transparent);
+  background: color-mix(in srgb, var(--at-ok) 16%, transparent);
+  color: var(--at-text);
+}
+.at-bar-btn.at-on {
+  border-color: color-mix(in srgb, var(--at-ok) 50%, transparent);
+  color: var(--at-text);
+}
 .at-addons-surfaces { display: flex; flex-direction: column; gap: 7px; }
 .at-addon-surface {
   border-radius: 10px;

@@ -10,16 +10,19 @@
   if (window.__ARCODE_TESTING_FEATURES__) return;
   window.__ARCODE_TESTING_FEATURES__ = true;
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var LS = {
     queue: "arcode:testing:queue",
     settings: "arcode:testing:settings",
     addons: "arcode:testing:addons",
-    resets: "arcode:testing:reset-log"
+    resets: "arcode:testing:reset-log",
+    runepack: "arcode:testing:runepack"
   };
   var PANEL_IDS = ["palette", "fuel", "queue", "addons"];
   var ADDONS_BASE = "arcode-testing-addons/";
   var RESET_COOLDOWN_MS = 180000;
+  var RUNE_PACK_ID = "rune-ui";
+  var RUNE_PACK = ["runeskin", "runeframes", "runerarity", "runekeycaps", "runemotion", "runerunes", "runehud", "runeembers", "runecursor"];
 
   // ------------------------------------------------------------------ utils
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -444,6 +447,7 @@
     actions.push({ id: "addon.queue", group: "Addons", title: "Open Prompt Queue", subtitle: "Queue prompts and run them in order", keywords: "queue prompt playbook run later batch", icon: "≡", run: function () { setPanel("queue", true); } });
     actions.push({ id: "addon.addons", group: "Addons", title: "Open Addon Loader", subtitle: "Enable, disable and reload addons", keywords: "addons plugins loader extensions", icon: "＋", run: function () { setPanel("addons", true); } });
     actions.push({ id: "addon.reload", group: "Addons", title: "Reload Addons", subtitle: "Re-read addons.json and restart every enabled addon", keywords: "reload addons manifest dev refresh", icon: "↻", run: async function () { await reloadAddons(); } });
+    actions.push({ id: "addon.runepack", group: "Addons", title: "Toggle Rune UI Pack", subtitle: "Turn every Rune addon (skins, frames, runes, HUD) on or off at once", keywords: "rune ui pack toggle skins frames hud glyph embers cursor", icon: "ᚱ", run: async function () { await setRunePack(!runePackState().active); } });
 
     actions.push({ id: "nav.home", group: "Navigate", title: "Go Home", subtitle: "Return to the new-session screen", keywords: "home start new", icon: "⌂", run: function () { domClick('button[aria-label="Home"]'); } });
     actions.push({ id: "nav.new-session", group: "Navigate", title: "New Session", subtitle: "Open a fresh session tab", keywords: "new session tab create", icon: "＋", run: function () { domClick('button[aria-label="New session"]'); } });
@@ -1035,7 +1039,78 @@
     return on;
   }
 
+  // ------------------------------------------------------------ Rune UI pack
+  function runePackIds() {
+    var ids = [];
+    var i;
+    for (i = 0; i < RUNE_PACK.length; i++) ids.push(RUNE_PACK[i]);
+    for (i = 0; i < addonsState.manifest.length; i++) {
+      var m = addonsState.manifest[i];
+      if (m.pack === RUNE_PACK_ID && ids.indexOf(m.id) < 0) ids.push(m.id);
+    }
+    return ids;
+  }
+
+  function manifestEntry(id) {
+    for (var i = 0; i < addonsState.manifest.length; i++) if (addonsState.manifest[i].id === id) return addonsState.manifest[i];
+    return null;
+  }
+
+  function runePackState() {
+    var ids = runePackIds();
+    var on = 0;
+    for (var i = 0; i < ids.length; i++) {
+      var entry = manifestEntry(ids[i]) || { id: ids[i] };
+      if (addonIsEnabled(entry)) on++;
+    }
+    return { ids: ids, total: ids.length, on: on, active: on > 0, full: ids.length > 0 && on === ids.length };
+  }
+
+  async function setRunePack(on) {
+    on = !!on;
+    var ids = runePackIds();
+    try { localStorage.setItem(LS.runepack, on ? "1" : "0"); } catch (e) {}
+    for (var i = 0; i < ids.length; i++) addonsState.enabled[ids[i]] = on;
+    writeJson(LS.addons, addonsState.enabled);
+    if (!on) {
+      for (var j = 0; j < ids.length; j++) unloadAddon(ids[j]);
+    } else {
+      for (var k = 0; k < ids.length; k++) {
+        var entry = manifestEntry(ids[k]);
+        var cur = addonsState.loaded[ids[k]];
+        if (entry && !(cur && cur.ok)) await loadAddonScript(entry, true);
+      }
+    }
+    renderAddons();
+    toast(on ? "Rune UI pack on" : "Rune UI pack off");
+    return on;
+  }
+
+  function renderRunePack() {
+    var st = runePackState();
+    var host = $("#at-runepack");
+    if (host) {
+      var label = st.active ? (st.full ? "Rune UI pack: on" : "Rune UI pack: on (" + st.on + "/" + st.total + ")") : "Rune UI pack: off";
+      host.innerHTML = '<div class="at-pack-row">' +
+        '<div class="at-pack-meta">' +
+        '<div class="at-pack-title">Rune UI pack</div>' +
+        '<div class="at-pack-sub">' + st.on + ' of ' + st.total + ' rune addons on: skins, frames, rarity, keycaps, motion, runes, HUD, embers, cursor</div>' +
+        '</div>' +
+        '<button type="button" class="at-btn at-pack-toggle' + (st.active ? " is-on" : "") + '" id="at-runepack-toggle" data-at-act="runepack-toggle" aria-pressed="' + (st.active ? "true" : "false") + '">' + label + '</button>' +
+        '</div>';
+    }
+    var b = $("#at-btn-runepack");
+    if (b) {
+      b.classList.toggle("at-on", st.active);
+      b.setAttribute("aria-pressed", st.active ? "true" : "false");
+      b.title = st.active ? "Rune UI pack is on — click to turn it off (Alt+R)" : "Rune UI pack is off — click to turn it on (Alt+R)";
+      var c = $("#at-btn-runepack-count");
+      if (c) c.textContent = st.active ? " " + st.on + "/" + st.total : "";
+    }
+  }
+
   function renderAddons() {
+    renderRunePack();
     var body = $("#at-addons-body");
     var surf = $("#at-addons-surfaces");
     if (!body) return;
@@ -1198,6 +1273,7 @@
     <button type="button" class="at-icon-btn" data-at-act="panel-close" data-at-panel="addons" aria-label="Close Addon Loader">✕</button>
   </div>
   <div class="at-panel-body">
+    <div id="at-runepack" class="at-runepack"></div>
     <div id="at-addons-body" class="at-addons-list"></div>
     <div class="at-addons-surfaces-head">
       <span>Surfaces</span>
@@ -1237,7 +1313,14 @@
     qb.appendChild(cnt);
     bar.appendChild(qb);
     bar.appendChild(mk("at-btn-addons", "Addons", "Addon Loader (Alt+A)", "addons-toggle"));
+    var rb = mk("at-btn-runepack", "Rune", "Toggle the Rune UI pack (Alt+R)", "runepack-toggle");
+    var rcnt = document.createElement("span");
+    rcnt.id = "at-btn-runepack-count";
+    rcnt.className = "at-bar-count";
+    rb.appendChild(rcnt);
+    bar.appendChild(rb);
     updateQueueBadge();
+    renderRunePack();
     return true;
   }
 
@@ -1327,6 +1410,7 @@
     if (e.altKey && !mod && !e.shiftKey && key === "f") { e.preventDefault(); e.stopPropagation(); togglePanel("fuel"); return; }
     if (e.altKey && !mod && !e.shiftKey && key === "q") { e.preventDefault(); e.stopPropagation(); togglePanel("queue"); return; }
     if (e.altKey && !mod && !e.shiftKey && key === "a") { e.preventDefault(); e.stopPropagation(); togglePanel("addons"); return; }
+    if (e.altKey && !mod && !e.shiftKey && key === "r") { e.preventDefault(); e.stopPropagation(); setRunePack(!runePackState().active); return; }
     if (key === "escape" && openPanels.palette) { e.preventDefault(); e.stopPropagation(); setPanel("palette", false); }
   }
 
@@ -1336,6 +1420,7 @@
       case "fuel-toggle": togglePanel("fuel"); break;
       case "queue-toggle": togglePanel("queue"); break;
       case "addons-toggle": togglePanel("addons"); break;
+      case "runepack-toggle": await setRunePack(!runePackState().active); break;
       case "panel-close":
         setPanel(target.getAttribute("data-at-panel"), false);
         break;
@@ -1444,8 +1529,11 @@
       load: function () { return loadAddons(true); },
       reload: reloadAddons,
       setEnabled: setAddonEnabled,
-      register: addonRegister
+      register: addonRegister,
+      runePack: function () { return runePackState(); },
+      setRunePack: setRunePack
     },
+    toggleRunePack: function () { return setRunePack(!runePackState().active); },
     actions: {
       list: function () {
         return getActions().map(function (a) { return { id: a.id, title: a.title, group: a.group }; });
@@ -1477,6 +1565,7 @@
         queueRunning: queueRunning,
         fuel: { status: fuelData.status, at: fuelData.at, errors: (fuelData.errors || []).slice() },
         addons: { status: addonsState.status, error: addonsState.error, manifest: addonsState.manifest.map(function (a) { return a.id; }), loaded: Object.keys(addonsState.defs) },
+        runePack: (function () { var st = runePackState(); return { on: st.on, total: st.total, active: st.active, full: st.full }; })(),
         settings: getSettings()
       };
     }

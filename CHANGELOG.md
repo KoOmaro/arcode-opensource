@@ -5,6 +5,24 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+### Added - Rune UI pack master toggle
+
+- One button turns the whole **Rune UI pack** on or off (all 9 rune addons:
+  Rune Skin, Frames, Rarity, Keycaps, Motion, Runes, HUD, Embers, Cursor):
+  - **Rune** button in the app toolbar (`Alt+R`), with an `on` count badge;
+  - **Rune UI pack** toggle row at the top of the Addon Loader;
+  - Command Center action `Toggle Rune UI Pack` (`addon.runepack`).
+- Turning it off unloads every rune addon (surfaces, styles, scripts) and
+  persists each per-addon switch plus `arcode:testing:runepack`; turning it
+  on loads all 9 back in one pass. Partial states are shown as `on (n/9)` and
+  clicking the button with any rune addon on turns the whole pack off.
+- Addon manifest tags the 9 rune entries with `"pack": "rune-ui"` (1.2.4);
+  loader version 1.1.0. API: `ArcodeTesting.addons.runePack()`,
+  `addons.setRunePack(bool)`, `ArcodeTesting.toggleRunePack()`,
+  `state().runePack`.
+- Self-check coverage: 7 static needles + manifest pack check (quick 338),
+  6 live round-trip checks (live 398), exe 349.
+
 ## [2027.2.28.6-v2-beta] - 2027-01-01
 
 ### Added - New Year 2027 addon pack + opening animation

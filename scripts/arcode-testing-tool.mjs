@@ -201,6 +201,9 @@ function checkManifest(manifestPath, addonsDir) {
     const ok = a && typeof a.id === "string" && a.id && typeof a.entry === "string" && a.entry && fileExists(path.join(addonsDir, a.entry));
     check(`manifest addon entry present: ${a && a.id ? a.id : "?"}`, ok, a && a.entry);
   }
+  const runeIds = ["runeskin", "runeframes", "runerarity", "runekeycaps", "runemotion", "runerunes", "runehud", "runeembers", "runecursor"];
+  const packed = list.filter((a) => a && a.pack === "rune-ui").map((a) => a.id);
+  check("manifest tags the Rune UI pack (9 addons)", runeIds.every((id) => packed.includes(id)) && packed.length === runeIds.length, JSON.stringify(packed));
 }
 function checkStatic(jsText) {
   const needles = [
@@ -219,6 +222,13 @@ function checkStatic(jsText) {
     ["composer submit path", "composerSubmit"],
     ["addon register hook", "register: addonRegister"],
     ["addon reload palette action", 'id: "addon.reload"'],
+    ["rune pack toggle action", 'id: "addon.runepack"'],
+    ["rune pack toggle act handler", 'case "runepack-toggle"'],
+    ["rune pack toolbar button", 'mk("at-btn-runepack"'],
+    ["rune pack panel container", 'id="at-runepack"'],
+    ["rune pack persistence key", "arcode:testing:runepack"],
+    ["rune pack setter API", "setRunePack: setRunePack"],
+    ["rune pack Alt+R shortcut", 'key === "r"'],
     ["actions.run API (for command aliases)", "run: function (id)"]
   ];
   for (const [label, needle] of needles) check(`feature present: ${label}`, jsText.includes(needle), needle);
@@ -781,6 +791,36 @@ async function runLive() {
     })()`);
     check("addon disable unloads surfaces, enable reloads", toggle.offSurfaces === 0 && toggle.onSurfaces >= 1 && toggle.stored["hello-world"] === false, JSON.stringify(toggle));
     check("toggling one addon leaves the others mounted", toggle.offSnippets >= 1, JSON.stringify(toggle));
+
+    // 11b. Rune UI pack master toggle: one button turns all 9 rune addons off and on
+    const runePack = await evalJs(`(async () => {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const at = window.ArcodeTesting;
+      const ids = ['runeskin','runeframes','runerarity','runekeycaps','runemotion','runerunes','runehud','runeembers','runecursor'];
+      at.openAddons(); await wait(200);
+      const btn = document.getElementById('at-runepack-toggle');
+      const bar = document.getElementById('at-btn-runepack');
+      const before = { ...at.addons.runePack() };
+      const labelBefore = btn ? btn.textContent : '';
+      const barBefore = bar ? bar.getAttribute('aria-pressed') : null;
+      const storedBefore = localStorage.getItem('arcode:testing:runepack');
+      if (btn) btn.click();
+      await wait(900);
+      const off = { pack: { ...at.addons.runePack() }, loaded: ids.filter(id => at.addons.state().loaded[id] && at.addons.state().loaded[id].ok), stored: JSON.parse(localStorage.getItem('arcode:testing:addons') || '{}'), flag: localStorage.getItem('arcode:testing:runepack'), label: (document.getElementById('at-runepack-toggle') || {}).textContent || '', bar: (document.getElementById('at-btn-runepack') || {}).getAttribute ? document.getElementById('at-btn-runepack').getAttribute('aria-pressed') : null, surfacesLeft: ids.reduce((n, id) => n + document.querySelectorAll('#at-addons-surfaces .at-addon-surface[data-addon="' + id + '"]').length, 0) };
+      const btn2 = document.getElementById('at-runepack-toggle');
+      if (btn2) btn2.click();
+      await wait(1400);
+      const on = { pack: { ...at.addons.runePack() }, loaded: ids.filter(id => at.addons.state().loaded[id] && at.addons.state().loaded[id].ok), stored: JSON.parse(localStorage.getItem('arcode:testing:addons') || '{}'), flag: localStorage.getItem('arcode:testing:runepack'), label: (document.getElementById('at-runepack-toggle') || {}).textContent || '', bar: document.getElementById('at-btn-runepack').getAttribute('aria-pressed') };
+      const actions = at.actions.list().map(a => a.id);
+      at.closeAddons();
+      return { before, labelBefore, barBefore, storedBefore, off, on, hasAction: actions.includes('addon.runepack'), barExists: !!bar };
+    })()`);
+    check("rune pack control present in Addon Loader", runePack.barExists && /Rune UI pack: (on|off)/.test(runePack.labelBefore), JSON.stringify({ barExists: runePack.barExists, labelBefore: runePack.labelBefore }));
+    check("rune pack toggle action registered", runePack.hasAction, "");
+    check("rune pack button turns all 9 rune addons off", runePack.off.pack.on === 0 && runePack.off.pack.active === false && runePack.off.loaded.length === 0 && runePack.off.flag === "0", JSON.stringify(runePack.off));
+    check("rune pack off persists per-addon disable + surfaces gone", runePack.off.stored.runeskin === false && runePack.off.stored.runecursor === false && runePack.off.surfacesLeft === 0, JSON.stringify({ stored: { runeskin: runePack.off.stored.runeskin, runecursor: runePack.off.stored.runecursor }, surfacesLeft: runePack.off.surfacesLeft }));
+    check("rune pack button turns all 9 rune addons back on", runePack.on.pack.on === 9 && runePack.on.pack.full === true && runePack.on.loaded.length === 9 && runePack.on.flag === "1", JSON.stringify(runePack.on));
+    check("rune pack button label + bar state reflect pack", /off/.test(runePack.off.label) && /on/.test(runePack.on.label) && runePack.off.bar === "false" && runePack.on.bar === "true", JSON.stringify({ offLabel: runePack.off.label, onLabel: runePack.on.label, offBar: runePack.off.bar, onBar: runePack.on.bar }));
 
     // 12. reload persistence of queue + settings
     const beforeReload = await evalJs(`(() => ({ queue: JSON.parse(localStorage.getItem('arcode:testing:queue') || '[]').length, settings: localStorage.getItem('arcode:testing:settings'), panelsOpen: ['at-fuel','at-queue','at-addons'].map(id => !document.getElementById(id).hidden) }))()`);
