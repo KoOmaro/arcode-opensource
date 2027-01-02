@@ -913,6 +913,7 @@
     enabled: readJson(LS.addons, {})
   };
   if (!addonsState.enabled || typeof addonsState.enabled !== "object") addonsState.enabled = {};
+  var addonsFilter = "";
 
   function addonIsEnabled(entry) {
     if (!entry || !entry.id) return false;
@@ -1113,8 +1114,46 @@
     }
   }
 
+  function addonCounts() {
+    var total = addonsState.manifest.length, enabled = 0, loaded = 0;
+    for (var i = 0; i < total; i++) {
+      var entry = addonsState.manifest[i];
+      if (addonIsEnabled(entry)) enabled++;
+      var l = addonsState.loaded[entry.id];
+      if (l && l.ok) loaded++;
+    }
+    return { total: total, enabled: enabled, loaded: loaded };
+  }
+
+  function enhanceAddonControls() {
+    var tools = $("#at-addons-tools");
+    if (tools) {
+      var cnt = tools.querySelector(".at-addons-count");
+      if (cnt) { var n = addonCounts(); cnt.textContent = n.enabled + " of " + n.total + " on"; }
+    }
+    var bar = $("#at-btn-addons");
+    if (bar && !$("#at-btn-addons-count")) {
+      var b = document.createElement("span");
+      b.id = "at-btn-addons-count";
+      b.className = "at-bar-count";
+      bar.appendChild(b);
+    }
+    var bc = $("#at-btn-addons-count");
+    if (bc) { var n2 = addonCounts(); bc.textContent = n2.total ? " " + n2.enabled + "/" + n2.total : ""; }
+  }
+
+  function wireAddonsSearch() {
+    var input = $("#at-addons-search");
+    if (!input) return;
+    input.addEventListener("input", function () {
+      addonsFilter = input.value || "";
+      renderAddons();
+    });
+  }
+
   function renderAddons() {
     renderRunePack();
+    enhanceAddonControls();
     var body = $("#at-addons-body");
     var surf = $("#at-addons-surfaces");
     if (!body) return;
@@ -1127,7 +1166,12 @@
     } else if (!addonsState.manifest.length) {
       body.innerHTML = '<div class="at-empty">No addons listed in arcode-testing-addons/addons.json</div>';
     } else {
-      body.innerHTML = addonsState.manifest.map(function (entry) {
+      var q = addonsFilter.trim().toLowerCase();
+      var rows = addonsState.manifest.filter(function (entry) {
+        if (!q) return true;
+        return (String(entry.id || "") + " " + String(entry.name || "") + " " + String(entry.description || "")).toLowerCase().indexOf(q) >= 0;
+      });
+      body.innerHTML = rows.length ? rows.map(function (entry) {
         var enabled = addonIsEnabled(entry);
         var loaded = addonsState.loaded[entry.id];
         var ok = enabled && loaded && loaded.ok;
@@ -1140,7 +1184,7 @@
           '<div class="at-addon-desc">' + esc(entry.description || "") + '</div>' +
           (status === "error" && loaded && loaded.error ? '<div class="at-addon-err">' + esc(loaded.error) + '</div>' : "") +
           '</div></div>';
-      }).join("");
+      }).join("") : '<div class="at-empty">No addons match "' + esc(addonsFilter.trim()) + '".</div>';
     }
     if (surf) {
       surf.innerHTML = "";
@@ -1278,6 +1322,10 @@
   </div>
   <div class="at-panel-body">
     <div id="at-runepack" class="at-runepack"></div>
+    <div id="at-addons-tools" class="at-addons-tools">
+      <input id="at-addons-search" class="at-addons-search" type="search" placeholder="Filter addons…" aria-label="Filter addons" autocomplete="off" spellcheck="false" />
+      <span class="at-addons-count"></span>
+    </div>
     <div id="at-addons-body" class="at-addons-list"></div>
     <div class="at-addons-surfaces-head">
       <span>Surfaces</span>
@@ -1590,6 +1638,7 @@
     barRetry();
     wirePalette();
     wireQueueInput();
+    wireAddonsSearch();
     wireResetLog();
     window.__atErrors = window.__atErrors || [];
     window.addEventListener("error", function (e) {

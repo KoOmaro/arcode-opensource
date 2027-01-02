@@ -490,6 +490,11 @@ html[data-arcode-theme="glassmorphism"] .at-palette {
 
 /* addons */
 .at-addons-list { display: flex; flex-direction: column; gap: 6px; }
+.at-addons-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.at-addons-search { flex: 1 1 auto; min-width: 0; height: 27px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--at-border-soft); background: color-mix(in srgb, var(--at-bg-solid) 55%, transparent); color: var(--at-text); font: inherit; font-size: 11.5px; }
+.at-addons-search::placeholder { color: var(--at-faint); }
+.at-addons-search:focus { outline: none; border-color: color-mix(in srgb, var(--at-accent) 46%, transparent); }
+.at-addons-count { flex: 0 0 auto; font-size: 10.5px; color: var(--at-faint); white-space: nowrap; }
 .at-addon {
   display: flex;
   align-items: flex-start;
