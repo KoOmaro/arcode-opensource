@@ -145,7 +145,7 @@
     list.innerHTML = doc.items.map(function (it) {
       var st = streak(it.days);
       return '<div class="at-rs-item" data-at-rs-item="' + esc(it.id) + '">' +
-        '<input type="checkbox" data-at-rs-check="' + esc(it.id) + '"' + (it.days[key] ? " checked" : "") + ' title="Done today" />' +
+        '<input type="checkbox" aria-label="Done today" data-at-rs-check="' + esc(it.id) + '"' + (it.days[key] ? " checked" : "") + ' title="Done today" />' +
         '<input type="text" class="at-rs-text" data-at-rs-text="' + esc(it.id) + '" value="' + esc(it.text) + '" maxlength="120" />' +
         '<span class="at-chip" data-tone="' + (st > 0 ? "ok" : "muted") + '" data-at-rs-streak="' + esc(it.id) + '">' + st + 'd streak</span>' +
         '<button type="button" class="at-mini" data-at-rs-del="' + esc(it.id) + '" title="Delete resolution" aria-label="Delete resolution">×</button>' +
