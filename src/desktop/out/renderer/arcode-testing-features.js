@@ -341,6 +341,7 @@
 
   // ----------------------------------------------------------- panel manager
   var openPanels = { palette: false, fuel: false, queue: false, addons: false };
+  var panelStack = [];
   var fuelTimer = null;
 
   function panelNode(name) {
@@ -357,6 +358,9 @@
       }
     }
     openPanels[name] = open;
+    var stackAt = panelStack.indexOf(name);
+    if (stackAt >= 0) panelStack.splice(stackAt, 1);
+    if (open) panelStack.push(name);
     var node = panelNode(name);
     if (node) {
       node.hidden = !open;
@@ -1222,7 +1226,7 @@
       <span><kbd class="at-kbd">↑</kbd><kbd class="at-kbd">↓</kbd> navigate</span>
       <span><kbd class="at-kbd">↵</kbd> run</span>
       <span><kbd class="at-kbd">Esc</kbd> close</span>
-      <span class="at-pal-foot-right">Alt+F fuel · Alt+Q queue · Alt+A addons</span>
+      <span class="at-pal-foot-right">Alt+F fuel · Alt+Q queue · Alt+A addons · Alt+R rune · Alt+H keys</span>
     </div>
   </div>
 </div>
@@ -1411,7 +1415,14 @@
     if (e.altKey && !mod && !e.shiftKey && key === "q") { e.preventDefault(); e.stopPropagation(); togglePanel("queue"); return; }
     if (e.altKey && !mod && !e.shiftKey && key === "a") { e.preventDefault(); e.stopPropagation(); togglePanel("addons"); return; }
     if (e.altKey && !mod && !e.shiftKey && key === "r") { e.preventDefault(); e.stopPropagation(); setRunePack(!runePackState().active); return; }
-    if (key === "escape" && openPanels.palette) { e.preventDefault(); e.stopPropagation(); setPanel("palette", false); }
+    if (key === "escape") {
+      var top = panelStack.length ? panelStack[panelStack.length - 1] : null;
+      if (top && openPanels[top]) {
+        e.preventDefault();
+        e.stopPropagation();
+        setPanel(top, false);
+      }
+    }
   }
 
   async function handleAct(act, target, itemId) {
