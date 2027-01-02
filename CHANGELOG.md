@@ -5,6 +5,31 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+### Fixed - Rune UI pack button did nothing until the Addon Loader was opened
+
+- **Enabled addons now load at boot.** The testing addon loader never fetched
+  `addons.json` until the Addon Loader panel (or the Command Center action)
+  was opened, so on a fresh start the rune toolbar button flipped local state
+  but loaded no rune addon: `setRunePack(true)` looked up each id in an empty
+  manifest, found `null`, and skipped every `loadAddonScript` call. The toast
+  said "Rune UI pack on" while zero rune addons were running, and the
+  `9/9` badge was a guess (`runePackState` treated missing manifest entries
+  as default-enabled).
+  - `bootAddons()` runs `loadAddons(false)` during `init()` so manifest and
+    enabled addons are live a moment after boot.
+  - `ensureAddonManifest()` makes `setRunePack(true)` fetch the manifest
+    (or wait for an in-flight load) before resolving entries; failed
+    manifests toast a real error instead of "on".
+  - `runePackState()` no longer counts manifest-less ids as enabled — before
+    the manifest lands it only counts an addon that is actually loaded.
+  - `loadAddons` renders addon controls as soon as the manifest is ready so
+    the `Addons on/total` badge appears while scripts are still streaming.
+- Self-check: 3 new static needles (`bootAddons()`, `ensureAddonManifest()`,
+  honest-count marker) and 4 new live checks in `scripts/arcode-testing-tool.mjs`
+  that boot a fresh isolated profile and exercise the Rune button before any
+  Addon Loader visit (manifest 57, `7/9` badge, click off, click on → all 9
+  loaded). Gates: quick 351/351, live 415/415, exe 362/362.
+
 ### Fixed - Linux renderer kill recovery + canvas resize debounce (PR #44, @sang765)
 
 - `render-process-gone` with `reason: "killed"` now reloads the window in

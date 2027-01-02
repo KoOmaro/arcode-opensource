@@ -228,6 +228,9 @@ function checkStatic(jsText) {
     ["rune pack panel container", 'id="at-runepack"'],
     ["rune pack persistence key", "arcode:testing:runepack"],
     ["rune pack setter API", "setRunePack: setRunePack"],
+    ["addons auto-load at boot", "bootAddons()"],
+    ["rune pack ensures manifest before loading", "ensureAddonManifest()"],
+    ["rune pack state ignores empty manifest fallback", "Manifest not loaded yet"],
     ["rune pack Alt+R shortcut", 'key === "r"'],
     ["Esc closes topmost panel (panel stack)", "panelStack"],
     ["addon loader filter field", 'id="at-addons-search"'],
@@ -355,6 +358,32 @@ async function runLive() {
       if (!ready) await new Promise((r) => setTimeout(r, 400));
     }
     if (!check("app + addon booted in isolated profile", ready, "")) return;
+
+    // 0. fresh boot: enabled addons load without opening the Addon Loader, and
+    //    the Rune toolbar button really loads the 9 rune addons (regression:
+    //    the manifest used to stay empty until the loader panel opened, so
+    //    clicking Rune toasted "on" but resolved every id to no manifest entry).
+    const bootAddonsMs = await waitAddonsLoaded(45000);
+    const bootAddons = await evalJs(`(() => { const at = window.ArcodeTesting; const s = at.addons.state(); const p = at.addons.runePack(); const b = document.getElementById('at-btn-runepack'); return { status: s.status, manifest: s.manifest.length, loaded: Object.keys(s.loaded || {}).length, pack: { on: p.on, total: p.total, active: p.active, full: p.full }, btn: b ? b.textContent : '' }; })()`);
+    check("enabled addons auto-load at boot without opening the Addon Loader", bootAddonsMs >= 0 && bootAddons.status === "ready" && bootAddons.manifest === 57 && bootAddons.loaded >= 40, JSON.stringify({ ms: bootAddonsMs, status: bootAddons.status, manifest: bootAddons.manifest, loaded: bootAddons.loaded }));
+    check("Rune button shows the real pack count on a fresh boot (7/9)", bootAddons.pack.on === 7 && bootAddons.pack.total === 9 && bootAddons.pack.active === true && bootAddons.pack.full === false && /7\/9/.test(bootAddons.btn || ''), JSON.stringify(bootAddons.pack) + ' btn=' + bootAddons.btn);
+    const bootRune = await evalJs(`(async () => {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const at = window.ArcodeTesting;
+      const ids = ['runeskin','runeframes','runerarity','runekeycaps','runemotion','runerunes','runehud','runeembers','runecursor'];
+      const okIds = () => ids.filter((id) => { const l = at.addons.state().loaded[id]; return l && l.ok; });
+      const btn = document.getElementById('at-btn-runepack');
+      btn.click();
+      await wait(900);
+      const off = { pack: { ...at.addons.runePack() }, loaded: okIds().length, btn: btn.textContent, flag: localStorage.getItem('arcode:testing:runepack') };
+      btn.click();
+      const t0 = Date.now();
+      while (Date.now() - t0 < 8000 && okIds().length < ids.length) await wait(100);
+      const on = { pack: { ...at.addons.runePack() }, loaded: okIds().length, btn: btn.textContent, flag: localStorage.getItem('arcode:testing:runepack'), scripts: document.querySelectorAll('script[data-at-addon]').length };
+      return { off, on };
+    })()`);
+    check("Rune toolbar button turns the pack off on fresh boot", bootRune.off.pack.on === 0 && bootRune.off.pack.active === false && bootRune.off.loaded === 0 && bootRune.off.flag === "0" && !/9\/9/.test(bootRune.off.btn || ""), JSON.stringify(bootRune.off));
+    check("Rune toolbar button loads all 9 rune addons on fresh boot (no Addon Loader visit)", bootRune.on.pack.on === 9 && bootRune.on.pack.full === true && bootRune.on.loaded === 9 && bootRune.on.flag === "1", JSON.stringify(bootRune.on));
 
     // 1. bar buttons + panels
     const boot = await evalJs(`(() => {

@@ -1034,6 +1034,7 @@
       addonsState.manifest = [];
     }
     if (addonsState.status === "ready") {
+      renderAddons();
       for (var i = 0; i < addonsState.manifest.length; i++) {
         var entry = addonsState.manifest[i];
         if (addonIsEnabled(entry)) await loadAddonScript(entry, force);
@@ -1041,6 +1042,12 @@
     }
     renderAddons();
     return addonsState;
+  }
+
+  function bootAddons() {
+    // Enabled addons — and the manifest that backs the Rune UI pack button —
+    // load at startup instead of waiting for the Addon Loader panel to open.
+    loadAddons(false);
   }
 
   async function reloadAddons() {
@@ -1119,15 +1126,38 @@
     var ids = runePackIds();
     var on = 0;
     for (var i = 0; i < ids.length; i++) {
-      var entry = manifestEntry(ids[i]) || { id: ids[i] };
-      if (addonIsEnabled(entry)) on++;
+      var entry = manifestEntry(ids[i]);
+      if (entry) {
+        if (addonIsEnabled(entry)) on++;
+        continue;
+      }
+      // Manifest not loaded yet: only count an addon that is really loaded.
+      // The old `|| { id }` fallback treated every rune id as default-on, so
+      // a fresh boot showed "Rune 9/9" while zero rune addons were running.
+      var cur = addonsState.loaded[ids[i]];
+      if (addonsState.enabled[ids[i]] === true && cur && cur.ok) on++;
     }
     return { ids: ids, total: ids.length, on: on, active: on > 0, full: ids.length > 0 && on === ids.length };
+  }
+
+  async function ensureAddonManifest() {
+    if (addonsState.status === "ready" && addonsState.manifest.length) return true;
+    if (addonsState.status === "loading") {
+      var t0 = Date.now();
+      while (addonsState.status === "loading" && Date.now() - t0 < 15000) await sleep(100);
+      if (addonsState.status === "ready" && addonsState.manifest.length) return true;
+    }
+    await loadAddons(true);
+    return addonsState.status === "ready" && addonsState.manifest.length > 0;
   }
 
   async function setRunePack(on) {
     on = !!on;
     var ids = runePackIds();
+    // The Rune button can be clicked before the Addon Loader was ever opened.
+    // Without the manifest in memory every id resolves to a null manifest
+    // entry, so the loop below would silently load nothing.
+    var ready = on ? await ensureAddonManifest() : true;
     try { localStorage.setItem(LS.runepack, on ? "1" : "0"); } catch (e) {}
     for (var i = 0; i < ids.length; i++) addonsState.enabled[ids[i]] = on;
     writeJson(LS.addons, addonsState.enabled);
@@ -1141,7 +1171,14 @@
       }
     }
     renderAddons();
-    toast(on ? "Rune UI pack on" : "Rune UI pack off");
+    if (!on) {
+      toast("Rune UI pack off");
+    } else if (!ready) {
+      toast("Rune UI pack: addon manifest failed to load");
+    } else {
+      var st = runePackState();
+      toast(st.full ? "Rune UI pack on" : "Rune UI pack on (" + st.on + "/" + st.total + ")");
+    }
     return on;
   }
 
@@ -1722,6 +1759,7 @@
     wireQueueInput();
     wireAddonsSearch();
     wireResetLog();
+    bootAddons();
     window.__atErrors = window.__atErrors || [];
     window.addEventListener("error", function (e) {
       try { window.__atErrors.push(String((e && (e.message || e.error)) || "error")); if (window.__atErrors.length > 20) window.__atErrors.shift(); } catch (_) {}
