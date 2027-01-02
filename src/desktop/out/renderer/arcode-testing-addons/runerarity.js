@@ -17,6 +17,7 @@
   try { if (localStorage.getItem(STORE) === "off") on = false; } catch (e) {}
   var obs = null;
   var raf = 0;
+  var waitTid = 0;
 
   function hash(s) {
     var h = 0;
@@ -90,8 +91,16 @@
   }
 
   function schedule() {
-    if (raf) return;
+    if (raf || !on) return;
     raf = requestAnimationFrame(paint);
+  }
+
+  function cancelPaint() {
+    if (raf) { try { cancelAnimationFrame(raf); } catch (e) {} raf = 0; }
+  }
+
+  function stopWait() {
+    if (waitTid) { clearInterval(waitTid); waitTid = 0; }
   }
 
   function observe() {
@@ -119,6 +128,8 @@
     } else {
       document.documentElement.removeAttribute("data-at-runerarity");
       stopObserve();
+      stopWait();
+      cancelPaint();
       var cards = document.querySelectorAll("#at-addons-body .at-addon");
       for (var i = 0; i < cards.length; i++) cards[i].removeAttribute("data-at-rarity");
     }
@@ -133,8 +144,12 @@
     if (document.getElementById("at-addons-body")) observe();
     else {
       var tries = 0;
-      var tid = setInterval(function () {
-        if (!on || document.getElementById("at-addons-body") || ++tries > 40) { clearInterval(tid); if (on) { observe(); schedule(); } }
+      stopWait();
+      waitTid = setInterval(function () {
+        if (!on || document.getElementById("at-addons-body") || ++tries > 40) {
+          stopWait();
+          if (on) { observe(); schedule(); }
+        }
       }, 250);
     }
   }
@@ -180,6 +195,8 @@
     dispose: function () {
       palette.length = 0;
       stopObserve();
+      stopWait();
+      cancelPaint();
       document.documentElement.removeAttribute("data-at-runerarity");
       var cards = document.querySelectorAll("#at-addons-body .at-addon");
       for (var i = 0; i < cards.length; i++) cards[i].removeAttribute("data-at-rarity");
