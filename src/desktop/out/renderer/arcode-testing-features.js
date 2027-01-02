@@ -1044,6 +1044,25 @@
     return on;
   }
 
+  async function setAllAddons(on) {
+    on = !!on;
+    for (var i = 0; i < addonsState.manifest.length; i++) addonsState.enabled[addonsState.manifest[i].id] = on;
+    writeJson(LS.addons, addonsState.enabled);
+    if (on) {
+      for (var k = 0; k < addonsState.manifest.length; k++) {
+        var entry = addonsState.manifest[k];
+        var cur = addonsState.loaded[entry.id];
+        if (!(cur && cur.ok)) await loadAddonScript(entry, true);
+      }
+    } else {
+      var loadedIds = Object.keys(addonsState.loaded);
+      for (var j = 0; j < loadedIds.length; j++) unloadAddon(loadedIds[j]);
+    }
+    renderAddons();
+    toast(on ? "All addons on" : "All addons off");
+    return on;
+  }
+
   // ------------------------------------------------------------ Rune UI pack
   function runePackIds() {
     var ids = [];
@@ -1325,6 +1344,8 @@
     <div id="at-addons-tools" class="at-addons-tools">
       <input id="at-addons-search" class="at-addons-search" type="search" placeholder="Filter addons…" aria-label="Filter addons" autocomplete="off" spellcheck="false" />
       <span class="at-addons-count"></span>
+      <button type="button" class="at-mini" data-at-act="addons-all" data-at-value="on" title="Enable every addon">All on</button>
+      <button type="button" class="at-mini" data-at-act="addons-all" data-at-value="off" title="Disable every addon">All off</button>
     </div>
     <div id="at-addons-body" class="at-addons-list"></div>
     <div class="at-addons-surfaces-head">
@@ -1525,6 +1546,9 @@
       case "addons-reload":
         await reloadAddons();
         break;
+      case "addons-all":
+        await setAllAddons(target.getAttribute("data-at-value") === "on");
+        break;
       default:
         break;
     }
@@ -1589,6 +1613,7 @@
       reload: reloadAddons,
       setEnabled: setAddonEnabled,
       register: addonRegister,
+      setAll: setAllAddons,
       runePack: function () { return runePackState(); },
       setRunePack: setRunePack
     },
