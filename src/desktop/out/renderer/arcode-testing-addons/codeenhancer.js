@@ -158,11 +158,11 @@
           '<span class="at-chip" data-tone="' + (cfg.on ? "ok" : "muted") + '" data-at-ce-chip>' + (cfg.on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-ce-rescan>Rescan</button>' +
-          '<label class="at-switch" title="Per-codeblock toolbar"><input type="checkbox" data-at-ce-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Per-codeblock toolbar"><input type="checkbox" aria-label="Per-codeblock toolbar" data-at-ce-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-ce-row">' +
-          '<label class="at-check"><input type="checkbox" data-at-ce-wrap' + (cfg.wrap ? " checked" : "") + ' /> wrap lines</label>' +
-          '<label class="at-check"><input type="checkbox" data-at-ce-lines' + (cfg.lines ? " checked" : "") + ' /> line numbers</label>' +
+          '<label class="at-check"><input type="checkbox" aria-label="wrap lines" data-at-ce-wrap' + (cfg.wrap ? " checked" : "") + ' /> wrap lines</label>' +
+          '<label class="at-check"><input type="checkbox" aria-label="line numbers" data-at-ce-lines' + (cfg.lines ? " checked" : "") + ' /> line numbers</label>' +
         '</div>' +
         '<div class="at-addon-desc">Per-codeblock toolbar: language chip, wrap toggle, line numbers, copy. Updates as new blocks render.</div>' +
       '</div>';
