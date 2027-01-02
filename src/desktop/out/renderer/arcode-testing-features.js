@@ -1029,6 +1029,19 @@
     toast("Addons reloaded");
   }
 
+  async function copyAddonId(id) {
+    if (!id) return false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(id); toast("Copied " + id); return true; }
+    } catch (e) {}
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = id; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      toast("Copied " + id); return true;
+    } catch (e2) { toast("Copy failed"); return false; }
+  }
+
   async function setAddonEnabled(id, on) {
     addonsState.enabled[id] = !!on;
     writeJson(LS.addons, addonsState.enabled);
@@ -1197,12 +1210,13 @@
         var status = !enabled ? "disabled" : ok ? "loaded" : (loaded && loaded.error && loaded.error !== "loading" ? "error" : "loading");
         var tone = status === "loaded" ? "ok" : (status === "error" ? "bad" : "muted");
         return '<div class="at-addon" data-addon="' + esc(entry.id) + '" data-status="' + status + '">' +
-          '<label class="at-switch" title="Enable or disable addon"><input type="checkbox" data-at-addon-toggle="' + esc(entry.id) + '"' + (enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Enable or disable addon"><input type="checkbox" data-at-addon-toggle="' + esc(entry.id) + '" aria-label="Enable ' + esc(entry.name || entry.id) + '"' + (enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
           '<div class="at-addon-main">' +
           '<div class="at-addon-name">' + esc(entry.name || entry.id) + ' <span class="at-addon-ver">v' + esc(entry.version || "0") + '</span> <span class="at-chip" data-tone="' + tone + '">' + status + '</span></div>' +
           '<div class="at-addon-desc">' + esc(entry.description || "") + '</div>' +
           (status === "error" && loaded && loaded.error ? '<div class="at-addon-err">' + esc(loaded.error) + '</div>' : "") +
-          '</div></div>';
+          '</div>' +
+          '<button type="button" class="at-mini at-addon-copy" data-at-act="addons-copy-id" data-at-addon-id="' + esc(entry.id) + '" title="Copy addon id" aria-label="Copy addon id">⧉</button></div>';
       }).join("") : '<div class="at-empty">No addons match "' + esc(addonsFilter.trim()) + '".</div>';
     }
     if (surf) {
@@ -1545,6 +1559,9 @@
         break;
       case "addons-reload":
         await reloadAddons();
+        break;
+      case "addons-copy-id":
+        await copyAddonId(target.getAttribute("data-at-addon-id"));
         break;
       case "addons-all":
         await setAllAddons(target.getAttribute("data-at-value") === "on");
