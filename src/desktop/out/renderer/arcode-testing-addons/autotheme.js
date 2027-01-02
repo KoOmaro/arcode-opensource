@@ -151,7 +151,7 @@
         '<div class="at-row at-row-gap"><b>Auto Theme</b>' +
           '<span class="at-chip" data-tone="muted" data-at-at-chip></span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Enable auto theme"><input type="checkbox" data-at-at-on' + (cfg.enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Enable auto theme"><input type="checkbox" aria-label="Enable auto theme" data-at-at-on' + (cfg.enabled ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-row at-row-gap">' +
           '<label class="at-addon-desc">Day (07:00–19:00)</label>' +
