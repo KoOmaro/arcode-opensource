@@ -50,7 +50,7 @@
         '<div class="at-row at-row-gap"><b>CRT Mode</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-crt-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Scanline overlay"><input type="checkbox" data-at-crt-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Scanline overlay"><input type="checkbox" aria-label="Scanline overlay" data-at-crt-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-row at-row-gap" style="margin-top:6px"><span class="at-hint">strength</span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-crt-s="1">1</button>' +
