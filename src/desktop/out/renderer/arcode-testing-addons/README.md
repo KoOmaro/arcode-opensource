@@ -76,6 +76,8 @@ window.ArcodeTesting.addons.register({
    ```
 3. In the app: Addon Loader (`Alt+A` or toolbar button) → **Reload addons**, or Command Center (`Ctrl+K`) → **Reload Addons**.
 
-Useful APIs (see `../arcode-testing-features.js`): `window.ArcodeTesting.composer.{text,fill,insert,clear,submit}`, `queue.{add,runNext,runAll,list}`, `toast(msg)`, `openPalette()`, `openFuel()`, `openQueue()`, `openAddons()`, `refreshFuel()`, `settings.{get,set}`.
+Useful APIs (see `../arcode-testing-features.js`): `window.ArcodeTesting.composer.{text,fill,insert,clear,submit}`, `queue.{add,runNext,runAll,list,clearDone,clearAll}`, `addons.{runePack,setRunePack,setAll}`, `toggleRunePack()`, `toast(msg)`, `openPalette()`, `openFuel()`, `openQueue()`, `openAddons()`, `refreshFuel()`, `settings.{get,set}`.
+
+Accessibility + lifecycle rules: give every checkbox an `aria-label` (the switch title or visible label text), and in `dispose()` cancel every `requestAnimationFrame`, `clearInterval`/`clearTimeout` and `MutationObserver.disconnect()` you created — the loader removes the script tag and surface, not your timers.
 
 Mirror any new or edited addon file into `app/desktop-pkg/out/renderer/arcode-testing-addons/` — that's the copy the exe and app serve. The self-check tool verifies parity: `node scripts/arcode-testing-tool.mjs --quick`.
