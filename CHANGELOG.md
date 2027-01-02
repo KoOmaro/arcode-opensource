@@ -5,6 +5,24 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+### Fixed - Linux renderer kill recovery + canvas resize debounce (PR #44, @sang765)
+
+- `render-process-gone` with `reason: "killed"` now reloads the window in
+  place (max 3 reloads per 60 s, then the existing recovery dialog) as long
+  as the window is open, visible and not closing (`__arcodeClosing` set on
+  `close`). Covers OOM-watchdog SIGTERM of the Chromium renderer on Linux
+  (exit 241 / `exitCode 61696`).
+- `happy-new-year.js`, `arcode-testing-addons/wallpaper.js` and
+  `runeembers.js` debounce canvas resize (150 ms), size both axes and
+  restore the DPR transform instead of resizing on every resize event.
+
+### Fixed - Linux update asset selection by architecture (PR #43, @penguin-labs)
+
+- `pickReleaseAsset()` on Linux now requires the asset architecture to match
+  the running `process.arch` exactly (case-insensitive) instead of matching
+  any Linux archive; arm64 hosts no longer pick x64 builds or vice versa.
+- New `scripts/test-update-assets.mjs` (13 tests) wired into CI.
+
 ### Added - Loader, queue and add-on accessibility batch (2027-01-02)
 
 - **Esc closes the topmost panel.** The four testing panels keep an open
