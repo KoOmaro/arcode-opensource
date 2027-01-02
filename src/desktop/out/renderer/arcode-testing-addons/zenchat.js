@@ -60,7 +60,7 @@
         '<div class="at-row at-row-gap"><b>Zen Chat</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-zen-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Fade chrome while typing"><input type="checkbox" data-at-zen-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Fade chrome while typing"><input type="checkbox" aria-label="Fade chrome while typing" data-at-zen-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-addon-desc">While the composer is focused, sidebar, toolbars and header fade to 8%. Blur restores them.</div>' +
       '</div>';
