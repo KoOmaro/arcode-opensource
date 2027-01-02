@@ -140,6 +140,7 @@ session workspace, `Connected` model handshake and a streamed reply.*
 | 🎨 | **29 themes + 3 Linux desktop palettes** | 20 dark and 9 light palettes — Aurora, Catppuccin Latte/Frappe/Macchiato/Mocha and more, plus Linux-only Matugen, GTK and Qt desktop palettes — see [`docs/DESKTOP-THEME.md`](docs/DESKTOP-THEME.md). |
 | 🖥️ | **Matugen desktop theme (Linux)** | Syncs the active Arcode palette into GTK 3/4, KDE/Qt and Qt6CT, with live wallpaper colours — see [`docs/DESKTOP-THEME.md`](docs/DESKTOP-THEME.md). |
 | 🔀 | **Diff & Git** | Integrated diff viewer and Git status inside the workspace. |
+| 🪄 | **Rune UI pack** | Nine rune-themed addons (skin, frames, rarity, keycaps, motion, runes, HUD, embers, cursor) toggled as one pack with `Alt+R` or the **Rune** toolbar button; a filter, counts, All on/off and per-addon switches live in the Addon Loader. |
 | 🛡️ | **Egress Shield** | Bridge-backed egress actions (Tor, WireProxy, warp, harvest) on `/_arcodeapp/*` routes, with prefix fallback when an engine speaks the legacy route. |
 | 🛡️ | **Usage limits** | Local prompt ledger with daily request/token caps and per-session caps, enforced by the bridge (`/_arcodeapp/usage*`) - see [`docs/USAGE-LIMITS.md`](docs/USAGE-LIMITS.md). |
 | ⚡ | **Offline helpers** | Windows ships Tor, WireProxy and curl-impersonate in `deps/`, plus `freebuff` helpers in `freebuff/`. Linux bundles WireProxy and curl-impersonate via `scripts/fetch-deps.mjs` and uses the distro Tor. |
@@ -148,6 +149,16 @@ session workspace, `Connected` model handshake and a streamed reply.*
 ---
 
 ## What's new
+
+### Rune UI pack, add-on loader upgrades and Linux fixes (2027-01-02)
+
+- **Rune UI pack, one button.** The nine rune addons (Rune Skin, Frames, Rarity, Keycaps, Motion, Runes, HUD, Embers, Cursor) toggle as one pack: the **Rune** toolbar button (`n/9` badge), `Alt+R`, the **Rune UI pack** row at the top of the Addon Loader, and the Command Center action **Toggle Rune UI Pack**. Manifest tags them `"pack": "rune-ui"`. API: `ArcodeTesting.addons.runePack()`, `addons.setRunePack(bool)`, `toggleRunePack()`, `state().runePack`.
+- **Addon Loader upgrades.** Filter field over id / name / description, `N of M on` count + live `n/M` toolbar badge, **All on / All off**, copy-id button per addon, and an `aria-label` on every addon switch (36 addons).
+- **Panels, palette and shortcuts.** `Esc` closes the topmost open panel (palette, Fuel, Queue or Addon Loader); Command Center gains Home / End / PageUp / PageDown; `Alt+F` / `Alt+Q` / `Alt+A` / `Alt+R` are ignored while typing in an input, textarea or contenteditable (`Ctrl+K` and `Esc` still work everywhere).
+- **Prompt Queue.** `Clear all` button; `Clear done` confirms first; the header shows `pending · done · failed` counts; API adds `queue.clearDone()` and `queue.clearAll()`.
+- **Lifecycle fixes.** Rune Rarity cancels its pending animation frame and retry interval on unload; Rune Runes drops a dead MutationObserver / rAF loop.
+- **Linux fixes (PR #43, PR #44).** Update asset selection requires the matching Linux architecture (arm64 no longer picks x64); a renderer killed by an OOM watchdog reloads in place (max 3 per 60 s) instead of dropping to the recovery dialog; canvas resize in the New Year overlay, Wallpaper and Rune Embers is debounced 150 ms.
+- Self-check coverage grows to **348 static / 408 live / 359 exe** checks; new `scripts/test-update-assets.mjs` (13 tests) is wired into CI.
 
 ### New Year 2027 pack: opening animation + 12 addons (2027.2.28.6)
 
@@ -524,6 +535,7 @@ Nothing here is shipped yet — this is the roadmap, not a changelog entry.
 | --- | --- |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Process chain, launcher, shell, engine, IPC, update path |
 | [`docs/DESKTOP-THEME.md`](docs/DESKTOP-THEME.md) | Matugen GTK/Qt desktop theme sync and Linux Appearance palettes |
+| [`docs/ARCODE-TESTING-ADDON.md`](docs/ARCODE-TESTING-ADDON.md) | Testing addon platform: Command Center, Fuel Gauge, Prompt Queue, Addon Loader, Rune UI pack, addon contract and API |
 | [`docs/USAGE-LIMITS.md`](docs/USAGE-LIMITS.md) | Local prompt ledger, daily/session caps, `/_arcodeapp/usage*` routes |
 | [`docs/STANDALONE-BACKEND.md`](docs/STANDALONE-BACKEND.md) | Stripped standalone backend, upstream host + API key proxy, CLI presets |
 | [`docs/PATCHING.md`](docs/PATCHING.md) | Every anchor the patch changes, and why |
