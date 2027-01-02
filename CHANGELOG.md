@@ -5,6 +5,18 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+### Fixed - testing loader served stale after a renderer reload
+
+- `oc://` protocol responses now send `Cache-Control: no-store` and
+  `Pragma: no-cache` for every asset, not only `.html`; the loader JS/CSS had
+  no cache headers, so a window that reloaded after the addon files changed
+  on disk kept executing the old `arcode-testing-features.js` from Chromium's
+  HTTP cache until a full app restart.
+- `index.html` requests the testing loader with a cache-buster
+  (`./arcode-testing-features.js?v=1.1.0`, `...css?v=1.1.0`) so already-running
+  windows fetch the current file on their next reload.
+- Tool: the loader-tag check accepts an optional `?query` on the css/js URLs.
+
 ### Fixed - Rune UI pack button did nothing until the Addon Loader was opened
 
 - **Enabled addons now load at boot.** The testing addon loader never fetched

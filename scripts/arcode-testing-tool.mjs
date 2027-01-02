@@ -175,8 +175,8 @@ function checkCssBrace(cssText) {
 }
 function checkHtmlLoader(html, requireBoth) {
   const begin = html.indexOf("ARCODE TESTING ADDON");
-  const hasCss = /href="\.\/arcode-testing-features\.css"/.test(html);
-  const hasJs = /src="\.\/arcode-testing-features\.js"/.test(html);
+  const hasCss = /href="\.\/arcode-testing-features\.css(?:\?[^"]*)?"/.test(html);
+  const hasJs = /src="\.\/arcode-testing-features\.js(?:\?[^"]*)?"/.test(html);
   const lastScript = html.lastIndexOf("arcode-testing-features.js");
   const moduleScript = html.indexOf('src="./assets/main-');
   const commentOpen = html.lastIndexOf("<!--", lastScript);
