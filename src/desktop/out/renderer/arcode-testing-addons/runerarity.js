@@ -160,7 +160,7 @@
         '<div class="at-row at-row-gap"><b>Rune Rarity</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '">' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Tier rails on addon cards"><input type="checkbox" data-at-rr-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Tier rails on addon cards"><input type="checkbox" aria-label="Tier rails on addon cards" data-at-rr-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-rr-counts">' +
           TIERS.map(function (t) {
