@@ -105,7 +105,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-cs-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-cs-show>Show</button>' +
-          '<label class="at-switch" title="Cheatsheet overlay"><input type="checkbox" data-at-cs-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Cheatsheet overlay"><input type="checkbox" aria-label="Cheatsheet overlay" data-at-cs-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-cs-row">' + ROWS.slice(0, 5).map(function (r) { return '<span class="at-chip" data-tone="muted"><span class="at-kbd">' + r[0] + '</span> ' + r[1] + '</span>'; }).join("") + '</div>' +
         '<div class="at-addon-desc">Shortcut reference overlay. Alt+H toggles it; Esc or a backdrop click closes it.</div>' +
