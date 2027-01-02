@@ -819,7 +819,13 @@ async function runLive() {
       const off = { pack: { ...at.addons.runePack() }, loaded: ids.filter(id => at.addons.state().loaded[id] && at.addons.state().loaded[id].ok), stored: JSON.parse(localStorage.getItem('arcode:testing:addons') || '{}'), flag: localStorage.getItem('arcode:testing:runepack'), label: (document.getElementById('at-runepack-toggle') || {}).textContent || '', bar: (document.getElementById('at-btn-runepack') || {}).getAttribute ? document.getElementById('at-btn-runepack').getAttribute('aria-pressed') : null, surfacesLeft: ids.reduce((n, id) => n + document.querySelectorAll('#at-addons-surfaces .at-addon-surface[data-addon="' + id + '"]').length, 0) };
       const btn2 = document.getElementById('at-runepack-toggle');
       if (btn2) btn2.click();
-      await wait(1400);
+      // 9 scripts load sequentially after the click - poll instead of a fixed sleep
+      const loadT0 = Date.now();
+      while (Date.now() - loadT0 < 8000) {
+        const okNow = ids.filter(id => at.addons.state().loaded[id] && at.addons.state().loaded[id].ok).length;
+        if (okNow === ids.length) break;
+        await wait(100);
+      }
       const on = { pack: { ...at.addons.runePack() }, loaded: ids.filter(id => at.addons.state().loaded[id] && at.addons.state().loaded[id].ok), stored: JSON.parse(localStorage.getItem('arcode:testing:addons') || '{}'), flag: localStorage.getItem('arcode:testing:runepack'), label: (document.getElementById('at-runepack-toggle') || {}).textContent || '', bar: document.getElementById('at-btn-runepack').getAttribute('aria-pressed') };
       const actions = at.actions.list().map(a => a.id);
       at.closeAddons();
