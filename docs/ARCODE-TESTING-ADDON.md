@@ -59,8 +59,8 @@ confirm they match.
 |---|---|---|
 | **Command Center** | `Ctrl+K` (or the `Commands` toolbar button) | Fuzzy palette over actions: open/close addon panels, navigate (Home / New Session / Search Sessions), toolbar controls (Reset limit, Auto-rotate, Update, Community, Shield, Appearance), every open session tab, every theme in Appearance (applies it), prompt templates, **Reload Addons**, and addon-provided palette commands. `↑/↓` (or `Tab`) to move, `Enter` to run, `Esc` to close. |
 | **Fuel Gauge HUD** | `Alt+F` (or `Fuel` button) | Cards for Network (Shield mode, location, IP, hops, rotating, auto), Freebuff (hours left / limit, freebucks, reset time, tier), Qoder usage, Reset history (last reset, cooldown, tracked count, auto-rotate), Update state, App/engine status. `Refresh`, `Reveal sensitive` (unmasks IP/email), `Copy diagnostics`. |
-| **Prompt Queue** | `Alt+Q` (or `Queue` button + pending count) | Multi-prompt queue stored in `localStorage`. Add with `Enter` in the textarea; `↑/↓` reorder, run one, remove; `Run next`, `Run all` (waits for the agent to go idle between prompts), `Pause`, `Clear done`. Dry-run mode stages the prompt in the composer instead of sending. Supports `{{date}}`, `{{project}}`, `{{branch}}`, `{{version}}`, `{{clipboard}}` variables expanded when added. |
-| **Addon Loader** | `Alt+A` (or `Addons` button) | Reads `arcode-testing-addons/addons.json`, loads enabled addons as `<script>` tags, renders their `render(box)` surfaces, registers their palette commands, and lets you toggle enable/disable (persisted in `localStorage`), `Reload addons`. |
+| **Prompt Queue** | `Alt+Q` (or `Queue` button + pending count) | Multi-prompt queue stored in `localStorage`. Add with `Enter` in the textarea; `↑/↓` reorder, run one, remove; `Run next`, `Run all` (waits for the agent to go idle between prompts), `Pause`, `Clear done` (confirms first), `Clear all`. Dry-run mode stages the prompt in the composer instead of sending. Supports `{{date}}`, `{{project}}`, `{{branch}}`, `{{version}}`, `{{clipboard}}` variables expanded when added. |
+| **Addon Loader** | `Alt+A` (or `Addons` button + `on/total` badge) | Reads `arcode-testing-addons/addons.json`, loads enabled addons as `<script>` tags, renders their `render(box)` surfaces, registers their palette commands, and lets you toggle enable/disable (persisted in `localStorage`), filter the list, `All on` / `All off`, copy an addon id, `Reload addons`, and flip the whole Rune UI pack with one button (`Alt+R`). |
 
 ### Bundled addons — and how to add more
 
@@ -104,22 +104,28 @@ mirror both files to `app/desktop-pkg/out/renderer/arcode-testing-addons/`, and
 click **Reload addons** (or run `Reload Addons` in `Ctrl+K`). Full contract in
 `arcode-testing-addons/README.md`.
 
-Panel rule: only one addon panel is open at a time. `Esc` closes the palette;
-panels close via their ✕, by opening another panel, or `window.ArcodeTesting.closeAll()`.
+Panel rule: only one addon panel is open at a time. `Esc` closes the topmost
+open panel (palette, Fuel, Queue or Addon Loader); panels close via their ✕,
+by opening another panel, or `window.ArcodeTesting.closeAll()`.
 
 ## Console API (`window.ArcodeTesting`)
 
 - `openPalette/closePalette/togglePalette`, `openFuel/closeFuel/toggleFuel`, `openQueue/closeQueue/toggleQueue`, `openAddons/closeAddons/toggleAddons`, `closeAll`
 - `refreshFuel()`, `getFuel()`, `copyDiagnostics()`, `toast(msg)`
-- `queue.{list, add, remove, move, clearDone, runNext, runAll, runItem}`
-- `addons.{state, list, load, reload, setEnabled, register}`
+- `queue.{list, add, remove, move, clearDone, clearAll, runNext, runAll, runItem}`
+- `addons.{state, list, load, reload, setEnabled, setAll, register, runePack, setRunePack}`
 - `actions.list()`, `actions.run(id)` (invoke any Command Center action by id — used by Command Aliases)
 - `settings.{get, set}`
 - `composer.{text, fill, insert, clear, submit}`
 - `state()`, `version`
 
 `localStorage` keys: `arcode:testing:queue`, `arcode:testing:settings`,
-`arcode:testing:addons`, `arcode:testing:snippets`, `arcode:testing:reset-log`.
+`arcode:testing:addons`, `arcode:testing:snippets`, `arcode:testing:reset-log`,
+`arcode:testing:runepack`.
+
+Keyboard: `Ctrl+K` Command Center, `Alt+F` Fuel, `Alt+Q` Queue, `Alt+A` Addon
+Loader, `Alt+R` Rune UI pack, `Alt+H` Cheatsheet; the Alt shortcuts are skipped
+while typing in an input, textarea, select or contenteditable element.
 
 ## Test tool
 
