@@ -129,7 +129,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-sb-chip>' + (on ? "shown" : "hidden") + '</span>' +
           '<span class="at-chip" data-tone="muted"><span data-at-sb-count>' + n + '</span> queued</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Floating kanban board"><input type="checkbox" data-at-sb-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Floating kanban board"><input type="checkbox" aria-label="Floating kanban board" data-at-sb-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-sb-row"><span class="at-chip" data-tone="muted">To do</span><span class="at-chip" data-tone="muted">Doing</span><span class="at-chip" data-tone="muted">Done</span></div>' +
         '<div class="at-addon-desc">Kanban board of the Prompt Queue: To do / Doing / Done, with Run next and Clear done. Refreshes once a second.</div>' +
