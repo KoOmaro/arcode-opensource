@@ -5,6 +5,36 @@ application's own version scheme (see `app/VERSION`).
 
 ## [Unreleased]
 
+### Added - Loader, queue and add-on accessibility batch (2027-01-02)
+
+- **Esc closes the topmost panel.** The four testing panels keep an open
+  order (`panelStack`), so Esc dismisses Fuel, Queue and the Addon Loader
+  from the keyboard, not just the Command Center.
+- **Addon Loader filter + counts.** A filter field (`#at-addons-search`)
+  narrows the manifest rows by id, name or description; a `N of M on` label
+  and a live `n/M` badge on the toolbar Addons button show pack state.
+- **All on / All off.** One click enables or disables every manifest addon
+  (persisted; scripts loaded or unloaded accordingly);
+  `ArcodeTesting.addons.setAll(bool)`.
+- **Copy addon id.** Per-row copy button copies the id to the clipboard
+  (clipboard API with a textarea fallback).
+- **Prompt Queue: Clear all.** Empties the queue; Clear done now confirms
+  first and says when there is nothing to clear; the queue header shows
+  done and failed counts.
+- **Alt shortcuts respect text fields.** `Alt+F` / `Alt+Q` / `Alt+A` /
+  `Alt+R` are ignored while typing in an input, textarea, select or
+  contenteditable; `Ctrl+K` and `Esc` still work everywhere.
+- **Command Center navigation.** Home/End jump to the first/last result;
+  PageUp/PageDown step eight rows.
+- **API:** `queue.clearDone()`, `queue.clearAll()`,
+  `addons.setAll(bool)`.
+- **Accessibility:** every addon-surface checkbox now carries an
+  `aria-label` derived from its switch title or visible label (36 addons).
+- **Lifecycle:** Rune Rarity cancels its pending animation frame and retry
+  interval on unload; Rune Runes drops a dead MutationObserver and rAF loop.
+- Self-check coverage: 10 new static needles + 2 syntax fixes (quick 348),
+  live 408, exe 359, `check-repo.mjs` PASS.
+
 ### Added - Rune UI pack master toggle
 
 - One button turns the whole **Rune UI pack** on or off (all 9 rune addons:
