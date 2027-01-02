@@ -132,7 +132,7 @@
         '<div class="at-row at-row-gap"><b>Rune HUD</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-rh-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Bottom status bar"><input type="checkbox" data-at-rh-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Bottom status bar"><input type="checkbox" aria-label="Bottom status bar" data-at-rh-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-rh-row"><span class="at-chip">clock</span><span class="at-chip">queue depth</span><span class="at-chip">fuel %</span><span class="at-chip">stream speed</span></div>' +
         '<div class="at-addon-desc">Slim bottom bar: clock, queue count, fuel percentage and idle/streaming indicator.</div>' +
