@@ -94,11 +94,11 @@
         '<div class="at-row at-row-gap"><b>Cursor FX</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-cfx-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Click ripples + glow"><input type="checkbox" data-at-cfx-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Click ripples + glow"><input type="checkbox" aria-label="Click ripples + glow" data-at-cfx-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-cfx-row">' +
-          '<label class="at-check"><input type="checkbox" data-at-cfx-rip' + (ripples ? " checked" : "") + ' /> click ripples</label>' +
-          '<label class="at-check"><input type="checkbox" data-at-cfx-glow' + (glow ? " checked" : "") + ' /> cursor glow</label>' +
+          '<label class="at-check"><input type="checkbox" aria-label="click ripples" data-at-cfx-rip' + (ripples ? " checked" : "") + ' /> click ripples</label>' +
+          '<label class="at-check"><input type="checkbox" aria-label="cursor glow" data-at-cfx-glow' + (glow ? " checked" : "") + ' /> cursor glow</label>' +
           '<button type="button" class="at-btn at-btn-s" data-at-cfx-burst>Test ripple</button>' +
         '</div>' +
         '<div class="at-addon-desc">Gold click ripples and a soft glow that follows the cursor.</div>' +
