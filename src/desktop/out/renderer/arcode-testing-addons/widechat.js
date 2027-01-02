@@ -49,10 +49,10 @@
         '<div class="at-row at-row-gap"><b>Wide Chat</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-wc-chip>' + (on ? (full ? "full width" : "1120px") : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Widen the chat column"><input type="checkbox" data-at-wc-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Widen the chat column"><input type="checkbox" aria-label="Widen the chat column" data-at-wc-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-wc-row">' +
-          '<label class="at-check"><input type="checkbox" data-at-wc-full' + (full ? " checked" : "") + ' /> full width (96vw)</label>' +
+          '<label class="at-check"><input type="checkbox" aria-label="full width (96vw)" data-at-wc-full' + (full ? " checked" : "") + ' /> full width (96vw)</label>' +
         '</div>' +
         '<div class="at-addon-desc">Widens the message column and composer to 1120px — or full width — for long answers.</div>' +
       '</div>';
