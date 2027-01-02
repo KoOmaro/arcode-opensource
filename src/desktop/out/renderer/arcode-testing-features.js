@@ -1507,6 +1507,12 @@
     });
   }
 
+  function isEditableTarget(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+  }
+
   function onGlobalKeydown(e) {
     var key = String(e.key || "").toLowerCase();
     var mod = e.ctrlKey || e.metaKey;
@@ -1517,10 +1523,12 @@
       togglePanel("palette");
       return;
     }
-    if (e.altKey && !mod && !e.shiftKey && key === "f") { e.preventDefault(); e.stopPropagation(); togglePanel("fuel"); return; }
-    if (e.altKey && !mod && !e.shiftKey && key === "q") { e.preventDefault(); e.stopPropagation(); togglePanel("queue"); return; }
-    if (e.altKey && !mod && !e.shiftKey && key === "a") { e.preventDefault(); e.stopPropagation(); togglePanel("addons"); return; }
-    if (e.altKey && !mod && !e.shiftKey && key === "r") { e.preventDefault(); e.stopPropagation(); setRunePack(!runePackState().active); return; }
+    if (!isEditableTarget(e.target)) {
+      if (e.altKey && !mod && !e.shiftKey && key === "f") { e.preventDefault(); e.stopPropagation(); togglePanel("fuel"); return; }
+      if (e.altKey && !mod && !e.shiftKey && key === "q") { e.preventDefault(); e.stopPropagation(); togglePanel("queue"); return; }
+      if (e.altKey && !mod && !e.shiftKey && key === "a") { e.preventDefault(); e.stopPropagation(); togglePanel("addons"); return; }
+      if (e.altKey && !mod && !e.shiftKey && key === "r") { e.preventDefault(); e.stopPropagation(); setRunePack(!runePackState().active); return; }
+    }
     if (key === "escape") {
       var top = panelStack.length ? panelStack[panelStack.length - 1] : null;
       if (top && openPanels[top]) {
