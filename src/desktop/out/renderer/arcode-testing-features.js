@@ -267,10 +267,15 @@
 
   function updateQueueBadge() {
     var pending = queuePendingCount();
+    var done = 0, failed = 0;
+    for (var i = 0; i < queue.length; i++) {
+      if (queue[i].status === "done" || queue[i].status === "staged") done++;
+      else if (queue[i].status === "failed") failed++;
+    }
     var c = $("#at-btn-queue-count");
     if (c) c.textContent = pending ? " " + pending : "";
     var c2 = $("#at-queue-count");
-    if (c2) c2.textContent = queue.length ? queue.length + (pending ? " · " + pending + " pending" : "") : "";
+    if (c2) c2.textContent = queue.length ? queue.length + (pending ? " · " + pending + " pending" : "") + (done ? " · " + done + " done" : "") + (failed ? " · " + failed + " failed" : "") : "";
   }
 
   async function runQueueItem(item, opts) {
