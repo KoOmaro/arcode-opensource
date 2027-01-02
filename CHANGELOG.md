@@ -37,12 +37,31 @@ application's own version scheme (see `app/VERSION`).
   Markdown, resolution check-in, backup round trip, focus phase flip, chain
   queueing, expander, clipbar, aliases, pins, auto-theme mapping, chimes).
 
+### Fixed - Agent Theater lockout (2027-01-02 asset refresh)
+
+- **Agent Theater can no longer lock the app at boot.** The addon persisted
+  `open: true` and rebuilt its full-screen `pointer-events: auto` overlay on
+  every addon load, and Esc refused to close while a testing panel (the Addon
+  Loader) was open underneath — so a single session that ended with the
+  theater open came back stuck with no reachable controls.
+  - loading reads only `mode` from `arcode:testing:agenttheater`; the stored
+    `open` flag is ignored and `save()` writes `{ mode }` only;
+  - `Esc` always hides the theater when open, regardless of open panels;
+  - `show()` closes testing panels first in overlay mode; a backdrop click
+    outside the cards hides it;
+  - dock mode stays click-through (`pointer-events: none`); boot performs
+    `save()` instead of rebuilding the overlay.
+  - agenttheater addon 1.0.0 -> 1.0.1, manifest 1.2.2 -> 1.2.3.
+- Release assets refreshed 2027-01-02 from the fixed source; checksums in
+  `SHA256SUMS.txt` recomputed.
+
 ### Published
 
 - GitHub release
   [`v2027.2.28.6-v2-beta`](https://github.com/e2sy/arcode-opensource/releases/tag/v2027.2.28.6-v2-beta)
   published 2027-01-01 (07:46 IST): `arcode-opensource-setup.exe`, the Windows
   x64 portable zip, the Linux x64 `tar.gz` and `.deb`, and `SHA256SUMS.txt`.
+  Assets re-uploaded 2027-01-02 with the Agent Theater lockout fix.
 
 ## [2027.2.28.5-v2-beta] - 2026-12-31
 
