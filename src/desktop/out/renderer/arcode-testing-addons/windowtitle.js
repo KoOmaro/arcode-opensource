@@ -72,7 +72,7 @@
         '<div class="at-row at-row-gap"><b>Window Title</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-wt-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Live window title"><input type="checkbox" data-at-wt-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Live window title"><input type="checkbox" aria-label="Live window title" data-at-wt-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-wt-row"><span class="at-hint">title</span><span class="at-wt-preview" data-at-wt-preview>' + (document.title || "Arcode").replace(/</g, "&lt;") + '</span></div>' +
         '<div class="at-addon-desc">Window title shows the live state: base when idle, “— working…” while the agent replies, “— queue running” during a queue run.</div>' +
