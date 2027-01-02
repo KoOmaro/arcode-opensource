@@ -121,7 +121,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-rd-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-rd-open>Open</button>' +
-          '<label class="at-switch" title="Radial command menu"><input type="checkbox" data-at-rd-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Radial command menu"><input type="checkbox" aria-label="Radial command menu" data-at-rd-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-rd-row">' + ITEMS.map(function (it) { return '<span class="at-chip" data-tone="muted">' + it.glyph + ' ' + it.label + '</span>'; }).join("") + '</div>' +
         '<div class="at-addon-desc">Eight-wedge radial menu at the last cursor position: Palette, Fuel, Queue, Addons, New, Home, Theater, Skin cycle.</div>' +
