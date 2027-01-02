@@ -124,7 +124,7 @@
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-ac-chip>' + (on ? "shown" : "hidden") + '</span>' +
           '<span class="at-chip" data-tone="muted"><span data-at-ac-count>' + n + '</span> nodes</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Conversation node map"><input type="checkbox" data-at-ac-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Conversation node map"><input type="checkbox" aria-label="Conversation node map" data-at-ac-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-ac-row"><span class="at-chip" data-tone="muted">gold = prompt</span><span class="at-chip" data-tone="muted">cyan = agent turn</span></div>' +
         '<div class="at-addon-desc">SVG constellation of the conversation: one node per prompt and reply, click a node to jump to that turn.</div>' +
