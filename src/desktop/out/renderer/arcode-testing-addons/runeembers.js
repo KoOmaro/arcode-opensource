@@ -152,7 +152,7 @@
         '<div class="at-row at-row-gap"><b>Rune Embers</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-re-chip>' + (on ? MODES[mode].label : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Ambient particles"><input type="checkbox" data-at-re-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Ambient particles"><input type="checkbox" aria-label="Ambient particles" data-at-re-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-re-row">' +
           Object.keys(MODES).map(function (k) {
