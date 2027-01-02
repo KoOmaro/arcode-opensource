@@ -118,7 +118,7 @@
           '<span class="at-chip" data-tone="' + (cfg.on ? "ok" : "muted") + '" data-at-is-chip>' + (cfg.on ? cfg.minutes + " min" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
           '<button type="button" class="at-btn at-btn-s" data-at-is-preview>Preview</button>' +
-          '<label class="at-switch" title="Idle clock overlay"><input type="checkbox" data-at-is-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Idle clock overlay"><input type="checkbox" aria-label="Idle clock overlay" data-at-is-on' + (cfg.on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-is-row">' + CHOICES.map(function (m) {
           return '<button type="button" class="at-btn at-btn-s" data-at-is-min="' + m + '">' + m + ' min</button>';
