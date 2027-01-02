@@ -229,6 +229,16 @@ function checkStatic(jsText) {
     ["rune pack persistence key", "arcode:testing:runepack"],
     ["rune pack setter API", "setRunePack: setRunePack"],
     ["rune pack Alt+R shortcut", 'key === "r"'],
+    ["Esc closes topmost panel (panel stack)", "panelStack"],
+    ["addon loader filter field", 'id="at-addons-search"'],
+    ["enable-all / disable-all controls", 'case "addons-all"'],
+    ["addon copy-id control", "copyAddonId"],
+    ["queue clear-all control", 'case "queue-clear-all"'],
+    ["Alt shortcuts skip editable targets", "function isEditableTarget"],
+    ["palette Home/End navigation", 'e.key === "Home"'],
+    ["queue clear API helpers", "clearAll: queueClearAll"],
+    ["addon switch aria-label", 'aria-label="Enable '],
+    ["change handler passes target to handleAct", "handleAct(act, t,"],
     ["actions.run API (for command aliases)", "run: function (id)"]
   ];
   for (const [label, needle] of needles) check(`feature present: ${label}`, jsText.includes(needle), needle);
