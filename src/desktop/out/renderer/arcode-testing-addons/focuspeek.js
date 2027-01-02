@@ -93,7 +93,7 @@
         '<div class="at-row at-row-gap"><b>Focus Peek</b>' +
           '<span class="at-chip" data-tone="' + (on ? "ok" : "muted") + '" data-at-fp-chip>' + (on ? "on" : "off") + '</span>' +
           '<span style="flex:1 1 auto"></span>' +
-          '<label class="at-switch" title="Hold Alt+backtick for a mini-map"><input type="checkbox" data-at-fp-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
+          '<label class="at-switch" title="Hold Alt+backtick for a mini-map"><input type="checkbox" aria-label="Hold Alt+backtick for a mini-map" data-at-fp-on' + (on ? " checked" : "") + ' /><span class="at-switch-track" aria-hidden="true"></span></label>' +
         '</div>' +
         '<div class="at-fp-row"><span class="at-chip" data-tone="muted"><span class="at-kbd">Alt</span> + <span class="at-kbd">`</span> peek</span>' +
           '<span class="at-chip" data-tone="muted">release to drop back</span></div>' +
