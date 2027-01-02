@@ -242,6 +242,16 @@
     saveQueue();
     renderQueue();
   }
+  function queueClearAll() {
+    if (!queue.length) { toast("Queue is already empty"); return false; }
+    queue = [];
+    queuePause = false;
+    queueRunning = false;
+    saveQueue();
+    renderQueue();
+    toast("Queue cleared");
+    return true;
+  }
   function queuePendingCount() {
     var n = 0;
     for (var i = 0; i < queue.length; i++) if (queue[i].status === "pending") n++;
@@ -1340,6 +1350,7 @@
       <button type="button" class="at-btn" data-at-act="queue-run-all">Run all</button>
       <button type="button" class="at-btn" data-at-act="queue-pause" disabled>Pause</button>
       <button type="button" class="at-btn at-btn-ghost" data-at-act="queue-clear-done">Clear done</button>
+      <button type="button" class="at-btn at-btn-ghost" data-at-act="queue-clear-all">Clear all</button>
     </div>
     <p class="at-hint">Run next sends the first pending prompt through the composer. Run all waits for the agent to go idle between prompts. Variables expand when a prompt is added.</p>
   </div>
@@ -1544,6 +1555,9 @@
         break;
       case "queue-clear-done":
         queueClearDone();
+        break;
+      case "queue-clear-all":
+        queueClearAll();
         break;
       case "queue-up":
         if (itemId) queueMove(itemId, -1);
