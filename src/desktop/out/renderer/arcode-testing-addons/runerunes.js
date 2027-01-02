@@ -15,8 +15,6 @@
   var RUNES = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ", "ᚷ", "ᚹ", "ᚺ", "ᚾ", "ᛁ", "ᛃ", "ᛇ", "ᛈ", "ᛉ", "ᛊ", "ᛏ", "ᛒ", "ᛖ", "ᛗ", "ᛚ", "ᛜ", "ᛞ", "ᛟ"];
   var on = true;
   try { if (localStorage.getItem(STORE) === "off") on = false; } catch (e) {}
-  var obs = null;
-  var raf = 0;
 
   function css() {
     var q = 'html[data-at-runerunes="on"] ';
@@ -112,21 +110,9 @@
     slots: { render: render, palette: palette },
     dispose: function () {
       palette.length = 0;
-      stopObserve();
       document.documentElement.removeAttribute("data-at-runerunes");
       var el = document.getElementById(STYLE_ID);
       if (el) el.remove();
     }
   });
-
-  function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; }); }
-  function observe() {
-    if (obs) return;
-    var root = document.getElementById("root");
-    if (!root) return;
-    obs = new MutationObserver(schedule);
-    obs.observe(root, { childList: true, subtree: false });
-  }
-  function stopObserve() { if (obs) { try { obs.disconnect(); } catch (e) {} obs = null; } }
-  observe();
 })();
