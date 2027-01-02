@@ -1455,6 +1455,10 @@
       input.addEventListener("keydown", function (e) {
         if (e.key === "ArrowDown") { e.preventDefault(); movePaletteSelection(1); }
         else if (e.key === "ArrowUp") { e.preventDefault(); movePaletteSelection(-1); }
+        else if (e.key === "PageDown") { e.preventDefault(); movePaletteSelection(8); }
+        else if (e.key === "PageUp") { e.preventDefault(); movePaletteSelection(-8); }
+        else if (e.key === "Home") { e.preventDefault(); if (paletteItems.length) { paletteIndex = 0; updatePaletteSelection(); } }
+        else if (e.key === "End") { e.preventDefault(); if (paletteItems.length) { paletteIndex = paletteItems.length - 1; updatePaletteSelection(); } }
         else if (e.key === "Enter") { e.preventDefault(); paletteIndex = Math.max(0, Math.min(paletteIndex, paletteItems.length - 1)); runPaletteIndex(paletteIndex); }
         else if (e.key === "Tab") { e.preventDefault(); movePaletteSelection(e.shiftKey ? -1 : 1); }
       });
